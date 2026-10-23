@@ -1233,7 +1233,8 @@ function initApp() {
                     mobilePlans: [],
                     stb: [],
                     devices: [
-                        { key: 'ip16', name: 'iPhone 16 (128GB)', price: 132000, pay24: 5720, pay48: 2860 },
+                        { key: 'ip16', name: 'iPhone 16 (128GB) ピンク／ティール', price: 132000, pay24: 5720, pay48: 2860 },
+                        { key: 'ip16_wb', name: 'iPhone 16 (128GB) ホワイト／ブラック', price: 139700, pay24: 6050, pay48: 3025 },
                         { key: 'px10a', name: 'Google Pixel 10a (128GB)', price: 91300, pay24: 3960, pay48: 1980 },
                         { key: 'aq10', name: 'AQUOS sense10 (128GB)', price: 59400, pay24: 2530, pay48: 1265 },
                         { key: 'aqw5', name: 'AQUOS wish5 (128GB)', price: 33000, pay24: 1540, pay48: 770 },
@@ -1290,7 +1291,18 @@ function initApp() {
                 deep: true,
                 handler() { this.scheduleFetch(); }
             },
-         
+            net(newVal) {
+                if (newVal === 'none') {
+                    this.router = false;
+                    this.netOps = { jSafe: false, spamFilter: false, addMail: false };
+                    this.isKeizokuWari = false;
+                } else if (['net10g', 'net1g', 'net300m'].includes(newVal)) {
+                    this.isKeizokuWari = true;
+                } else {
+                    this.isKeizokuWari = false;
+                }
+            },
+            tv(newVal) { if (newVal === 'none') this.stb = 'ls500b'; },
             tel(newVal) { if (!newVal) this.telOps = { pack: false, disp: false, req: false, catchDisp: false, catchCall: false, transfer: false }; },
 
             'telOps.pack'(newVal) {
@@ -1319,52 +1331,7 @@ function initApp() {
             'existingNet.action'(v) { if (v === 'keep') this.net = this.existingNet.plan; },
             'existingNet.plan'(v) { if (this.existingNet.has && this.existingNet.action === 'keep') this.net = v; },
 
-            'existingTel.has'(v) { this.tel = v; },
-
-            // 1. 契約種別（STEP0）が選択・変更されたとき
-            contractPattern(newVal) {
-                if (newVal && typeof window.gtag === 'function') {
-                    window.gtag('event', 'select_plan', {
-                        'category': '契約種別',
-                        'plan_name': newVal
-                    });
-                }
-            },
-
-            // 2. 光テレビのプラン（STEP1）が選択・変更されたとき
-            tv(newVal) {
-                // 'none'（未選択）に戻した場合は計測しない
-                if (newVal !== 'none' && typeof window.gtag === 'function') {
-                    window.gtag('event', 'select_plan', {
-                        'category': '光テレビ',
-                        'plan_name': newVal // premium, standard などが記録されます
-                    });
-                }
-                
-                // (既存の処理) 選択解除時にSTBをデフォルトに戻す
-                if (newVal === 'none') this.stb = 'ls500b'; 
-            },
-
-            // 3. 光インターネットのプラン（STEP2）が選択・変更されたとき
-            net(newVal) {
-                if (newVal !== 'none' && typeof window.gtag === 'function') {
-                    window.gtag('event', 'select_plan', {
-                        'category': '光インターネット',
-                        'plan_name': newVal // net10g, net1g などが記録されます
-                    });
-                }
-
-                // (既存の処理) ネットのオプション・継続割のリセット処理
-                if (newVal === 'none') {
-                    this.router = false;
-                    this.netOps = { jSafe: false, spamFilter: false, addMail: false };
-                    this.isKeizokuWari = false;
-                } else if (['net10g', 'net1g', 'net300m'].includes(newVal)) {
-                    this.isKeizokuWari = true;
-                } else {
-                    this.isKeizokuWari = false;
-                }
-            }
+            'existingTel.has'(v) { this.tel = v; }
         },
         methods: {
             scheduleFetch() {

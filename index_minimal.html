@@ -78,9 +78,11 @@
         summary { list-style: none; }
         details[open] .accordion-icon { transform: rotate(45deg); }
 
+        .print-avoid { break-inside: avoid; page-break-inside: avoid; }
+
         @media print {
-            @page { size: A4 portrait; margin: 10mm; }
-            body { background-color: white !important; color: black !important; font-size: 11px; }
+            @page { size: A4 portrait; margin: 8mm; }
+            body { background-color: white !important; color: #111111 !important; font-size: 10px; line-height: 1.4; }
             .screen-only { display: none !important; }
             .print-only { display: block !important; }
             [v-cloak] { display: none !important; }
@@ -1193,184 +1195,254 @@
             </div>
         </div>
 
-        <!-- ==================== 印刷・PDF出力専用レイアウト ==================== -->
-        <div class="print-only hidden max-w-3xl mx-auto p-6 font-sans bg-white text-black border-2 border-slate-800 relative">
+        <!-- ==================== 印刷・PDF出力専用レイアウト（A4最適化） ==================== -->
+        <div class="print-only hidden bg-white text-ink font-sans">
             <template v-if="calc">
-            <div class="text-center border-b-2 border-black pb-3 mb-4 mt-2">
-                <h1 class="text-xl font-bold tracking-widest">お見積り・お申し込み確認書</h1>
-                <p class="text-sm mt-2 font-bold">
-                    <template v-if="contractPattern==='new'">戸建て新規契約</template>
-                    <template v-else-if="contractPattern==='add'">戸建て追加契約</template>
-                    <template v-else>マンションタイプ</template>
-                    のご利用料金目安（通常価格）
-                </p>
-            </div>
+                <div class="max-w-[194mm] mx-auto bg-white">
 
-            <div class="flex justify-between items-end mb-4 text-sm font-bold">
-                <div class="text-base border-b-2 border-black w-1/2 pb-1 flex justify-between"><span>お名前：</span><span>様</span></div>
-                <div>作成日： {{ currentDateStr }}</div>
-            </div>
+                    <!-- ヘッダー（1行集約） -->
+                    <div class="flex justify-between items-end border-b-2 border-brand pb-2 mb-3">
+                        <div>
+                            <h1 class="text-lg font-bold tracking-wider text-ink">お見積り・お申し込み確認書</h1>
+                            <p class="text-[10px] text-muted mt-0.5">ご利用料金目安（通常価格）</p>
+                        </div>
+                        <div class="text-right text-[10px] text-muted num">
+                            作成日：{{ currentDateStr }}
+                        </div>
+                    </div>
 
-            <div class="bg-gray-100 p-5 rounded-xl text-center mb-6 border-2 border-gray-300 relative">
-                <div class="text-gray-800 font-bold mb-2 text-base">月額利用料 合計 (税込)</div>
-                <div class="text-4xl font-extrabold num">{{ formatPrice(calc.finalTotal) }} <span class="text-xl font-bold text-black">円 / 月</span></div>
-                <div class="text-xs text-gray-600 mt-2 font-bold">※NHK受信料、ユニバーサルサービス料等は含まれておりません。端末一括購入代金は月額に含みません。</div>
-            </div>
-
-            <h3 class="font-bold text-base border-l-4 border-black pl-3 mb-3">サービスご契約内容・内訳 (ご契約種別：{{ contractPatternLabel }})</h3>
-            <table class="w-full text-sm border-collapse border-2 border-gray-300 mb-6 font-bold">
-                <thead>
-                    <tr class="bg-gray-100 text-left border-b-2 border-gray-400">
-                        <th class="border-2 border-gray-300 p-2.5 w-1/4">サービス名</th>
-                        <th class="border-2 border-gray-300 p-2.5 w-1/2">プラン・オプション詳細</th>
-                        <th class="border-2 border-gray-300 p-2.5 w-1/4 text-right">月額(税込)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr v-if="tv !== 'none'">
-                        <td class="border-2 border-gray-300 p-2.5 bg-gray-50 align-top">光テレビ<span v-if="calc.tv.statusLabel" class="block text-xs text-gray-600 mt-1">({{ calc.tv.statusLabel }})</span></td>
-                        <td class="border-2 border-gray-300 p-2.5 text-xs">
-                            <div class="flex justify-between mb-1"><span>{{ tvLabel(tv) }} (基本料)</span><span>{{ formatPrice(calc.tv.basePrice) }}円</span></div>
-                            <div class="flex justify-between text-gray-700" v-if="['premium', 'standard'].includes(tv) && calc.tv.stbPrice > 0"><span>STB: {{ stbName(stb) }}</span><span>+{{ formatPrice(calc.tv.stbPrice) }}円</span></div>
-                            <div class="flex justify-between text-accent" v-if="calc.tv.stbDiscount < 0"><span>↳ 4K-STB割</span><span>{{ formatPrice(calc.tv.stbDiscount) }}円</span></div>
-                            <div class="flex justify-between text-gray-800" v-if="calc.tv.mansionShatakuWari < 0"><span>↳ 集合住宅割</span><span>{{ formatPrice(calc.tv.mansionShatakuWari) }}円</span></div>
-                            <div class="flex justify-between text-gray-900 border-t-2 border-gray-200 pt-1 mt-1" v-if="calc.tv.discountCount > 1">
-                                <span>【テレビ割引小計】</span><span>{{ formatPrice(calc.tv.discountTotal) }}円</span>
+                    <!-- 宛名（左）＋ 月額合計（右）の2段組 -->
+                    <div class="grid grid-cols-12 gap-4 items-end mb-3.5 print-avoid">
+                        <div class="col-span-6 space-y-2">
+                            <div class="text-xs border-b border-ink pb-1 font-bold flex justify-between">
+                                <span>ご契約者名：</span>
+                                <span>様</span>
                             </div>
-                        </td>
-                        <td class="border-2 border-gray-300 p-2.5 text-right align-bottom text-base num">{{ formatPrice(calc.tv.total) }}円</td>
-                    </tr>
+                            <div class="text-[10px] text-muted">
+                                ご契約種別：<span class="font-bold text-ink">{{ contractPatternLabel }}</span>
+                            </div>
+                        </div>
+                        <div class="col-span-6 bg-brandLight border border-brand/40 px-3.5 py-2.5 text-right">
+                            <div class="text-[10px] text-brandDark font-bold">月額利用料 合計（税込）</div>
+                            <div class="text-2xl font-bold text-ink num leading-tight mt-0.5">
+                                {{ formatPrice(calc.finalTotal) }} <span class="text-xs font-bold text-ink">円 / 月</span>
+                            </div>
+                            <div class="text-[8.5px] text-muted mt-1">※NHK受信料・ユニバーサルサービス料・端末一括代金は含みません</div>
+                        </div>
+                    </div>
 
-                    <tr v-if="net !== 'none'">
-                        <td class="border-2 border-gray-300 p-2.5 bg-gray-50 align-top">光インターネット<span v-if="calc.net.statusLabel" class="block text-xs text-gray-600 mt-1">({{ calc.net.statusLabel }})</span></td>
-                        <td class="border-2 border-gray-300 p-2.5 text-xs">
-                            <div class="flex justify-between mb-1"><span>{{ netLabel(net) }} (基本料)</span><span>{{ formatPrice(calc.net.basePrice) }}円</span></div>
-                            <div class="flex justify-between text-accent mb-1" v-if="calc.net.keizokuActive"><span>↳ 継続利用割引</span><span>{{ formatPrice(calc.net.keizokuDiscount) }}円</span></div>
-                            <div class="flex justify-between text-gray-700" v-if="router"><span>iCNメッシュWi-Fi</span><span>+{{ formatPrice(calc.net.potentialRouterPrice) }}円</span></div>
-                            <div class="flex justify-between text-gray-700" v-if="netOps.jSafe"><span>J-SAFE</span><span>+{{ formatPrice(uiOptions.netAddOns.jSafe) }}円</span></div>
-                            <div class="flex justify-between text-gray-700" v-if="netOps.spamFilter"><span>迷惑メールフィルタ</span><span>+{{ formatPrice(uiOptions.netAddOns.spamFilter) }}円</span></div>
-                            <div class="flex justify-between text-gray-700" v-if="netOps.addMail"><span>追加メール</span><span>+{{ formatPrice(uiOptions.netAddOns.addMail) }}円</span></div>
-                        </td>
-                        <td class="border-2 border-gray-300 p-2.5 text-right align-bottom text-base num">{{ formatPrice(calc.net.total) }}円</td>
-                    </tr>
-
-                    <tr v-if="tel">
-                        <td class="border-2 border-gray-300 p-2.5 bg-gray-50 align-top">光でんわ<span v-if="calc.tel.statusLabel" class="block text-xs text-gray-600 mt-1">({{ calc.tel.statusLabel }})</span></td>
-                        <td class="border-2 border-gray-300 p-2.5 text-xs">
-                            <div class="flex justify-between mb-1"><span>ケーブルプラス電話 (基本料)</span><span>{{ formatPrice(uiOptions.telBase) }}円</span></div>
-                            <div class="flex justify-between text-gray-800"><span>↳ 迷惑電話自動ブロックサービス</span><span>0円 (要別途申込)</span></div>
-                            <div class="flex justify-between text-gray-700" v-if="telOps.pack"><span>オプションお得パック</span><span>+{{ formatPrice(uiOptions.telOptions.pack.price) }}円</span></div>
-                            <template v-else>
-                                <div class="flex justify-between text-gray-700" v-if="telOps.disp"><span>発信番号表示</span><span>+{{ formatPrice(uiOptions.telOptions.disp.price) }}円</span></div>
-                                <div class="flex justify-between text-gray-700" v-if="telOps.req"><span>番号通知リクエスト</span><span>+{{ formatPrice(uiOptions.telOptions.req.price) }}円</span></div>
-                                <div class="flex justify-between text-gray-700" v-if="telOps.catchDisp"><span>割込番号表示</span><span>+{{ formatPrice(uiOptions.telOptions.catchDisp.price) }}円</span></div>
-                                <div class="flex justify-between text-gray-700" v-if="telOps.catchCall"><span>割込通話</span><span>+{{ formatPrice(uiOptions.telOptions.catchCall.price) }}円</span></div>
-                            </template>
-                            <div class="flex justify-between text-gray-700" v-if="telOps.transfer"><span>着信転送</span><span>+{{ formatPrice(uiOptions.telOptions.transfer.price) }}円</span></div>
-                        </td>
-                        <td class="border-2 border-gray-300 p-2.5 text-right align-bottom text-base num">{{ formatPrice(calc.tel.total) }}円</td>
-                    </tr>
-
-                    <tr v-if="hasOtt">
-                        <td class="border-2 border-gray-300 p-2.5 bg-gray-50 align-top">動画配信サービス</td>
-                        <td class="border-2 border-gray-300 p-2.5 text-xs">
-                            <div class="flex justify-between text-gray-700" v-if="ottHulu"><span>{{ ottOption('hulu').label }}</span><span>+{{ formatPrice(ottOption('hulu').price) }}円</span></div>
-                            <div class="flex justify-between text-gray-700" v-if="ottFod"><span>{{ ottOption('fod').label }}</span><span>+{{ formatPrice(ottOption('fod').price) }}円</span></div>
-                            <div class="flex justify-between text-gray-700" v-if="ottUnext"><span>{{ ottOption('unext').label }}</span><span>+{{ formatPrice(ottOption('unext').price) }}円</span></div>
-                        </td>
-                        <td class="border-2 border-gray-300 p-2.5 text-right align-bottom text-base num">{{ formatPrice(calc.ott.total) }}円</td>
-                    </tr>
-
-                    <tr v-if="mobileLines.length > 0">
-                        <td class="border-2 border-gray-300 p-2.5 bg-gray-50 align-top">ケーブルスマホ<br>({{ mobileLines.length }}回線)</td>
-                        <td class="border-2 border-gray-300 p-2.5 text-xs">
-                            <div v-for="(line, idx) in mobileLines" :key="idx" class="border-b-2 border-dashed border-gray-300 pb-2 mb-2 last:border-0 last:mb-0 last:pb-0">
-                                <div class="text-gray-800 flex justify-between mb-1">
-                                    <span>【回線 {{ idx + 1 }}】 {{ lineCalc(idx).planLabel }}</span>
-                                    <span class="text-gray-600 bg-gray-100 px-1 rounded">[{{ lineCalc(idx).contractTypeLabel }}]</span>
-                                </div>
-                                <div class="flex justify-between pl-2"><span>基本料</span><span>{{ formatPrice(lineCalc(idx).planPrice) }}円</span></div>
-                                <div class="flex justify-between pl-2 text-gray-700" v-if="line.call === '10min'"><span>10分定額</span><span>+{{ formatPrice(uiOptions.mobileCallOptions['10min']) }}円</span></div>
-                                <div class="flex justify-between pl-2 text-gray-700" v-if="line.call === 'unlimited'"><span>かけ放題</span><span>+{{ formatPrice(uiOptions.mobileCallOptions.unlimited) }}円</span></div>
-                                <div class="flex justify-between pl-2 text-gray-700" v-if="line.support === 'packA'"><span>安心パックA</span><span>+{{ formatPrice(uiOptions.mobileSupportOptions.packA) }}円</span></div>
-                                <div class="flex justify-between pl-2 text-gray-700" v-if="line.support === 'packB'"><span>安心パックB for a/i</span><span>+{{ formatPrice(uiOptions.mobileSupportOptions.packB) }}円</span></div>
-                                <div class="flex justify-between pl-2 text-gray-700" v-if="line.support === 'hosho'"><span>端末保証 a/i</span><span>+{{ formatPrice(uiOptions.mobileSupportOptions.hosho) }}円</span></div>
-
-                                <div v-if="line.deviceBuy === 'yes'" class="pl-2 mt-1 border-t-2 border-gray-200 pt-1">
-                                    <div class="flex justify-between text-gray-800 bg-gray-100 p-1 rounded">
-                                        <span>端末: {{ lineCalc(idx).deviceName }} ({{ line.devicePay === '1' ? '一括買取' : line.devicePay + '回割賦' }})</span>
-                                        <span v-if="line.devicePay !== '1'">+{{ formatPrice(lineCalc(idx).devicePriceRaw) }}円/月</span>
-                                        <span v-else>※一括代金 {{ formatPrice(lineCalc(idx).devicePriceRaw) }}円(初回)</span>
-                                    </div>
-                                </div>
-
-                                <div v-for="(st, dIdx) in lineCalc(idx).discounts" :key="dIdx" class="flex justify-between pl-2 text-accent mt-1">
-                                    <span>↳ {{ st.label }}</span><span>{{ formatPrice(st.amount) }}円</span>
-                                </div>
-                                <div class="flex justify-between text-accent border-t-2 border-gray-200 pt-1 mt-1 pl-2" v-if="lineCalc(idx).discounts.length > 1">
-                                    <span>【回線{{ idx + 1 }} 割引小計】</span><span>{{ formatPrice(lineCalc(idx).discountTotal) }}円</span>
-                                </div>
-
-                                <div v-if="line.source!=='existing' && line.contractType === 'mnp'" class="mt-2 p-2 bg-gray-50 border-2 border-gray-300 rounded-lg text-xs text-gray-800">
-                                    <div class="border-b-2 border-gray-200 pb-1 mb-1">MNPお手続きメモ（回線 {{ idx + 1 }}）</div>
-                                    <div class="space-y-1">
-                                        <div>対象電話番号： ___________________________</div>
-                                        <div class="flex justify-between">
-                                            <span>MNP予約番号： ___________________</span>
-                                            <span>有効期限： ____年 __月 __日</span>
+                    <!-- ① 月額サービス内訳テーブル -->
+                    <div class="mb-3">
+                        <h2 class="text-xs font-bold border-l-[3px] border-brand pl-2 mb-1.5 text-ink">1. 月額サービスご契約内容・内訳</h2>
+                        <table class="w-full text-[10px] border-collapse border border-neutral-300">
+                            <thead>
+                                <tr class="bg-surface text-left border-b border-neutral-400">
+                                    <th class="border border-neutral-300 py-1.5 px-2 w-[22%] font-bold text-ink">サービス</th>
+                                    <th class="border border-neutral-300 py-1.5 px-2 w-[60%] font-bold text-ink">プラン・オプション・割引詳細</th>
+                                    <th class="border border-neutral-300 py-1.5 px-2 w-[18%] text-right font-bold text-ink">月額小計(税込)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- 光テレビ -->
+                                <tr v-if="tv !== 'none'" class="print-avoid">
+                                    <td class="border border-neutral-300 py-1.5 px-2 font-bold bg-surface/60 align-top">
+                                        光テレビ
+                                        <span v-if="calc.tv.statusLabel" class="block text-[8.5px] font-normal text-muted mt-0.5">({{ calc.tv.statusLabel }})</span>
+                                    </td>
+                                    <td class="border border-neutral-300 py-1.5 px-2 space-y-0.5">
+                                        <div class="flex justify-between font-bold">
+                                            <span>{{ tvLabel(tv) }}（基本料）</span>
+                                            <span class="num">{{ formatPrice(calc.tv.basePrice) }}円</span>
                                         </div>
-                                    </div>
+                                        <div class="flex justify-between text-muted" v-if="['premium', 'standard'].includes(tv) && calc.tv.stbPrice > 0">
+                                            <span>STB：{{ stbName(stb) }}</span>
+                                            <span class="num">+{{ formatPrice(calc.tv.stbPrice) }}円</span>
+                                        </div>
+                                        <div class="flex justify-between text-accent font-bold" v-if="calc.tv.stbDiscount < 0">
+                                            <span>└ 4K-STB割</span>
+                                            <span class="num">{{ formatPrice(calc.tv.stbDiscount) }}円</span>
+                                        </div>
+                                        <div class="flex justify-between text-accent font-bold" v-if="calc.tv.mansionShatakuWari < 0">
+                                            <span>└ 集合住宅割</span>
+                                            <span class="num">{{ formatPrice(calc.tv.mansionShatakuWari) }}円</span>
+                                        </div>
+                                    </td>
+                                    <td class="border border-neutral-300 py-1.5 px-2 text-right align-bottom font-bold text-xs num">{{ formatPrice(calc.tv.total) }}円</td>
+                                </tr>
+
+                                <!-- 光インターネット -->
+                                <tr v-if="net !== 'none'" class="print-avoid">
+                                    <td class="border border-neutral-300 py-1.5 px-2 font-bold bg-surface/60 align-top">
+                                        光インターネット
+                                        <span v-if="calc.net.statusLabel" class="block text-[8.5px] font-normal text-muted mt-0.5">({{ calc.net.statusLabel }})</span>
+                                    </td>
+                                    <td class="border border-neutral-300 py-1.5 px-2 space-y-0.5">
+                                        <div class="flex justify-between font-bold">
+                                            <span>{{ netLabel(net) }}（基本料）</span>
+                                            <span class="num">{{ formatPrice(calc.net.basePrice) }}円</span>
+                                        </div>
+                                        <div class="flex justify-between text-accent font-bold" v-if="calc.net.keizokuActive">
+                                            <span>└ 継続利用割引</span>
+                                            <span class="num">{{ formatPrice(calc.net.keizokuDiscount) }}円</span>
+                                        </div>
+                                        <div class="flex justify-between text-muted" v-if="router">
+                                            <span>iCNメッシュWi-Fi</span>
+                                            <span class="num">+{{ formatPrice(calc.net.potentialRouterPrice) }}円</span>
+                                        </div>
+                                        <div class="flex justify-between text-muted" v-if="netOps.jSafe"><span>J-SAFE（セキュリティ）</span><span class="num">+{{ formatPrice(uiOptions.netAddOns.jSafe) }}円</span></div>
+                                        <div class="flex justify-between text-muted" v-if="netOps.spamFilter"><span>迷惑メールフィルタ</span><span class="num">+{{ formatPrice(uiOptions.netAddOns.spamFilter) }}円</span></div>
+                                        <div class="flex justify-between text-muted" v-if="netOps.addMail"><span>追加メールアカウント</span><span class="num">+{{ formatPrice(uiOptions.netAddOns.addMail) }}円</span></div>
+                                    </td>
+                                    <td class="border border-neutral-300 py-1.5 px-2 text-right align-bottom font-bold text-xs num">{{ formatPrice(calc.net.total) }}円</td>
+                                </tr>
+
+                                <!-- 光でんわ -->
+                                <tr v-if="tel" class="print-avoid">
+                                    <td class="border border-neutral-300 py-1.5 px-2 font-bold bg-surface/60 align-top">
+                                        光でんわ
+                                        <span v-if="calc.tel.statusLabel" class="block text-[8.5px] font-normal text-muted mt-0.5">({{ calc.tel.statusLabel }})</span>
+                                    </td>
+                                    <td class="border border-neutral-300 py-1.5 px-2 space-y-0.5">
+                                        <div class="flex justify-between font-bold">
+                                            <span>ケーブルプラス電話（基本料）</span>
+                                            <span class="num">{{ formatPrice(uiOptions.telBase) }}円</span>
+                                        </div>
+                                        <div class="flex justify-between text-muted">
+                                            <span>└ 迷惑電話自動ブロックサービス</span>
+                                            <span>0円（要別途申込）</span>
+                                        </div>
+                                        <div class="flex justify-between text-muted" v-if="telOps.pack">
+                                            <span>オプションお得パック（4点セット）</span>
+                                            <span class="num">+{{ formatPrice(uiOptions.telOptions.pack.price) }}円</span>
+                                        </div>
+                                        <template v-else>
+                                            <div class="flex justify-between text-muted" v-if="telOps.disp"><span>発信番号表示</span><span class="num">+{{ formatPrice(uiOptions.telOptions.disp.price) }}円</span></div>
+                                            <div class="flex justify-between text-muted" v-if="telOps.req"><span>番号通知リクエスト</span><span class="num">+{{ formatPrice(uiOptions.telOptions.req.price) }}円</span></div>
+                                            <div class="flex justify-between text-muted" v-if="telOps.catchDisp"><span>割込番号表示</span><span class="num">+{{ formatPrice(uiOptions.telOptions.catchDisp.price) }}円</span></div>
+                                            <div class="flex justify-between text-muted" v-if="telOps.catchCall"><span>割込通話</span><span class="num">+{{ formatPrice(uiOptions.telOptions.catchCall.price) }}円</span></div>
+                                        </template>
+                                        <div class="flex justify-between text-muted" v-if="telOps.transfer"><span>着信転送</span><span class="num">+{{ formatPrice(uiOptions.telOptions.transfer.price) }}円</span></div>
+                                    </td>
+                                    <td class="border border-neutral-300 py-1.5 px-2 text-right align-bottom font-bold text-xs num">{{ formatPrice(calc.tel.total) }}円</td>
+                                </tr>
+
+                                <!-- 動画配信サービス -->
+                                <tr v-if="hasOtt" class="print-avoid">
+                                    <td class="border border-neutral-300 py-1.5 px-2 font-bold bg-surface/60 align-top">動画配信サービス</td>
+                                    <td class="border border-neutral-300 py-1.5 px-2 space-y-0.5">
+                                        <div class="flex justify-between text-muted" v-if="ottHulu"><span>{{ ottOption('hulu').label }}</span><span class="num">+{{ formatPrice(ottOption('hulu').price) }}円</span></div>
+                                        <div class="flex justify-between text-muted" v-if="ottFod"><span>{{ ottOption('fod').label }}</span><span class="num">+{{ formatPrice(ottOption('fod').price) }}円</span></div>
+                                        <div class="flex justify-between text-muted" v-if="ottUnext"><span>{{ ottOption('unext').label }}</span><span class="num">+{{ formatPrice(ottOption('unext').price) }}円</span></div>
+                                    </td>
+                                    <td class="border border-neutral-300 py-1.5 px-2 text-right align-bottom font-bold text-xs num">{{ formatPrice(calc.ott.total) }}円</td>
+                                </tr>
+
+                                <!-- ケーブルスマホ -->
+                                <tr v-if="mobileLines.length > 0">
+                                    <td class="border border-neutral-300 py-1.5 px-2 font-bold bg-surface/60 align-top">
+                                        ケーブルスマホ
+                                        <span class="block text-[8.5px] font-normal text-muted mt-0.5">（計 {{ mobileLines.length }} 回線）</span>
+                                    </td>
+                                    <td class="border border-neutral-300 py-1.5 px-2">
+                                        <div v-for="(line, idx) in mobileLines" :key="idx" class="print-avoid border-b border-dashed border-neutral-300 pb-1.5 mb-1.5 last:border-0 last:mb-0 last:pb-0 space-y-0.5">
+                                            <div class="flex justify-between font-bold text-ink">
+                                                <span>回線 {{ idx + 1 }}：{{ lineCalc(idx).planLabel }} <span class="font-normal text-[9px] text-muted">[{{ lineCalc(idx).contractTypeLabel }}]</span></span>
+                                                <span class="num">{{ formatPrice(lineCalc(idx).planPrice) }}円</span>
+                                            </div>
+                                            <div class="flex justify-between pl-2 text-muted" v-if="line.call === '10min'"><span>10分定額</span><span class="num">+{{ formatPrice(uiOptions.mobileCallOptions['10min']) }}円</span></div>
+                                            <div class="flex justify-between pl-2 text-muted" v-if="line.call === 'unlimited'"><span>かけ放題</span><span class="num">+{{ formatPrice(uiOptions.mobileCallOptions.unlimited) }}円</span></div>
+                                            <div class="flex justify-between pl-2 text-muted" v-if="line.support === 'packA'"><span>安心パックA</span><span class="num">+{{ formatPrice(uiOptions.mobileSupportOptions.packA) }}円</span></div>
+                                            <div class="flex justify-between pl-2 text-muted" v-if="line.support === 'packB'"><span>安心パックB for a/i</span><span class="num">+{{ formatPrice(uiOptions.mobileSupportOptions.packB) }}円</span></div>
+                                            <div class="flex justify-between pl-2 text-muted" v-if="line.support === 'hosho'"><span>端末保証 a/i</span><span class="num">+{{ formatPrice(uiOptions.mobileSupportOptions.hosho) }}円</span></div>
+
+                                            <div v-if="line.deviceBuy === 'yes'" class="flex justify-between pl-2 text-ink bg-surface px-1.5 py-0.5 mt-0.5">
+                                                <span>端末：{{ lineCalc(idx).deviceName }}（{{ line.devicePay === '1' ? '一括買取' : line.devicePay + '回割賦' }}）</span>
+                                                <span v-if="line.devicePay !== '1'" class="num font-bold">+{{ formatPrice(lineCalc(idx).devicePriceRaw) }}円/月</span>
+                                                <span v-else class="num font-bold">{{ formatPrice(lineCalc(idx).devicePriceRaw) }}円（初回）</span>
+                                            </div>
+
+                                            <div v-for="(st, dIdx) in lineCalc(idx).discounts" :key="dIdx" class="flex justify-between pl-2 text-accent font-bold">
+                                                <span>└ {{ st.label }}</span>
+                                                <span class="num">{{ formatPrice(st.amount) }}円</span>
+                                            </div>
+
+                                            <div v-if="line.source!=='existing' && line.contractType === 'mnp'" class="mt-1 p-1.5 bg-surface border border-neutral-300 text-[8.5px] text-ink space-y-0.5">
+                                                <div class="font-bold">MNPお手続きメモ（回線 {{ idx + 1 }}）</div>
+                                                <div>対象電話番号：______________________ ／ 予約番号：__________________ ／ 有効期限：____年__月__日</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="border border-neutral-300 py-1.5 px-2 text-right align-bottom font-bold text-xs num">{{ formatPrice(calc.mobile.total) }}円</td>
+                                </tr>
+
+                                <!-- 複数サービス適用によるセット割 (横断割引) -->
+                                <tr v-if="calc.otherDiscountsTotal < 0" class="print-avoid bg-accentLight/50">
+                                    <td class="border border-neutral-300 py-1.5 px-2 font-bold text-accent align-top">セット割引（横断割引）</td>
+                                    <td class="border border-neutral-300 py-1.5 px-2 space-y-0.5">
+                                        <div class="flex justify-between text-accent font-bold" v-for="(d, i) in calc.crossServiceDiscounts" :key="i">
+                                            <span>{{ d.name }}</span><span class="num">{{ formatPrice(d.amount) }}円</span>
+                                        </div>
+                                    </td>
+                                    <td class="border border-neutral-300 py-1.5 px-2 text-right align-bottom font-bold text-accent text-xs num">{{ formatPrice(calc.otherDiscountsTotal) }}円</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- 毎月の割引合計サマリーバー（1行） -->
+                        <div v-if="calc.allDiscounts && calc.allDiscounts.length > 0" class="mt-1.5 px-2.5 py-1.5 bg-surface border border-neutral-300 flex flex-wrap justify-between items-center gap-2 text-[9.5px] print-avoid">
+                            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-muted">
+                                <span class="font-bold text-ink">適用中の月額割引：</span>
+                                <span v-for="(d, i) in calc.allDiscounts" :key="i" class="num">{{ d.name }}（<span class="text-accent font-bold">{{ formatPrice(d.amount) }}円</span>）</span>
+                            </div>
+                            <div v-if="calc.grandTotalDiscounts < 0" class="font-bold text-accent num shrink-0">
+                                割引合計：{{ formatPrice(calc.grandTotalDiscounts) }}円/月
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ② 初期費用（左） ／ ③ 早期解約時の違約金（右）の2段組 -->
+                    <div class="grid grid-cols-2 gap-3 text-[9.5px] print-avoid">
+                        <div>
+                            <h2 class="text-xs font-bold border-l-[3px] border-brand pl-2 mb-1 text-ink">2. 初期費用（初回発生分）</h2>
+                            <div class="border border-neutral-300 p-2.5 space-y-1.5 bg-white">
+                                <div class="flex justify-between">
+                                    <span class="text-muted">標準工事費（新規発生分）</span>
+                                    <span class="line-through text-muted num">{{ formatPrice(calc.initCost.normal) }}円</span>
+                                </div>
+                                <div class="flex justify-between font-bold text-ink border-t border-neutral-200 pt-1">
+                                    <span>{{ calc.initCost.freeMonths }}ヶ月継続利用お約束</span>
+                                    <span class="text-brandDark font-bold">実質 0 円</span>
+                                </div>
+                                <div v-if="calc.mobile.deviceOneTimeTotal > 0" class="border-t border-neutral-300 pt-1.5 flex justify-between font-bold text-ink">
+                                    <span>スマホ端末一括購入代金（計）</span>
+                                    <span class="text-brandDark num">{{ formatPrice(calc.mobile.deviceOneTimeTotal) }}円</span>
                                 </div>
                             </div>
-                        </td>
-                        <td class="border-2 border-gray-300 p-2.5 text-right align-bottom text-base num">{{ formatPrice(calc.mobile.total) }}円</td>
-                    </tr>
+                        </div>
 
-                    <tr v-if="calc.otherDiscountsTotal < 0">
-                        <td class="border-2 border-gray-300 p-2.5 bg-accentLight text-accent align-top">複数サービス<br>セット割引</td>
-                        <td class="border-2 border-gray-300 p-2.5 text-xs bg-accentLight/60">
-                            <div class="flex justify-between text-accent mb-1" v-for="(d, i) in calc.crossServiceDiscounts" :key="i">
-                                <span>{{ d.name }}</span><span>{{ formatPrice(d.amount) }}円</span>
+                        <div>
+                            <h2 class="text-xs font-bold border-l-[3px] border-brand pl-2 mb-1 text-ink">3. 早期解約時の違約金について</h2>
+                            <div class="border border-neutral-300 p-2.5 bg-white space-y-1 text-[9px] leading-snug">
+                                <p class="font-bold text-ink">{{ calc.initCost.freeMonths }}ヶ月未満での解約時は以下の違約金が発生します。</p>
+                                <ul class="pl-3 space-y-0.5 text-muted num">
+                                    <li v-if="isAdd ? calc.initCost.tvNewlyAdded : tv !== 'none'">・光テレビ：{{ formatPrice(calc.initCost.penaltyRates.tv) }}円 × 残月数</li>
+                                    <li v-if="isAdd ? calc.initCost.netNewlyAdded : net !== 'none'">・光インターネット：{{ formatPrice(calc.initCost.penaltyRates.net) }}円 × 残月数</li>
+                                    <li v-if="!isMansion && (isAdd ? calc.initCost.telNewlyAdded : tel)">・光でんわ：{{ formatPrice(calc.initCost.penaltyRates.tel) }}円 × 残月数</li>
+                                </ul>
+                                <div class="text-muted pt-0.5">計算式：（{{ calc.initCost.freeMonths }}ヶ月 − ご利用月数）× 上記単価</div>
+                                <p v-if="isMansion && tv !== 'none'" class="text-ink font-bold border-t border-neutral-200 pt-1 mt-1">
+                                    ※集合住宅割は最低利用期間6ヶ月、期間内解約は違約金{{ formatPrice(calc.initCost.mansionTvPenalty) }}円。
+                                </p>
                             </div>
-                        </td>
-                        <td class="border-2 border-gray-300 p-2.5 text-right align-bottom text-accent text-base num">{{ formatPrice(calc.otherDiscountsTotal) }}円</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <div class="flex justify-between items-start text-sm font-bold">
-                <div class="w-1/2 pr-3">
-                    <h3 class="border-l-4 border-black pl-3 mb-2 text-base">初期費用（初回発生分）</h3>
-                    <div class="border-2 border-gray-300 p-3 rounded-lg space-y-2 bg-gray-50">
-                        <div class="flex justify-between mb-1">
-                            <span>標準工事費（新たに発生する分）</span><span class="line-through text-gray-500">{{ formatPrice(calc.initCost.normal) }}円</span>
-                        </div>
-                        <div class="flex justify-between text-base text-black border-t-2 pt-2 border-gray-200">
-                            <span>{{ calc.initCost.freeMonths }}ヶ月継続利用お約束</span><span>実質 0 円</span>
-                        </div>
-                        <div v-if="calc.mobile.deviceOneTimeTotal > 0" class="mt-3 pt-3 border-t-2 border-gray-200 flex justify-between text-gray-900 bg-white p-2 rounded">
-                            <span>スマホ端末一括購入代金(計)</span><span>{{ formatPrice(calc.mobile.deviceOneTimeTotal) }} 円</span>
                         </div>
                     </div>
-                </div>
-                <div class="w-1/2 pl-3">
-                    <h3 class="border-l-4 border-black pl-3 mb-2 text-base">早期解約時の違約金について</h3>
-                    <div class="border-2 border-gray-300 bg-gray-50 p-3 rounded-lg text-xs leading-relaxed">
-                        <p>{{ calc.initCost.freeMonths }}ヶ月未満でのご解約時は以下の違約金が発生します。</p>
-                        <ul class="list-disc pl-5 mt-1 space-y-1">
-                            <li v-if="isAdd ? calc.initCost.tvNewlyAdded : tv !== 'none'">光テレビ： {{ formatPrice(calc.initCost.penaltyRates.tv) }}円 × 残月数</li>
-                            <li v-if="isAdd ? calc.initCost.netNewlyAdded : net !== 'none'">光インターネット： {{ formatPrice(calc.initCost.penaltyRates.net) }}円 × 残月数</li>
-                            <li v-if="!isMansion && (isAdd ? calc.initCost.telNewlyAdded : tel)">光でんわ： {{ formatPrice(calc.initCost.penaltyRates.tel) }}円 × 残月数</li>
-                        </ul>
-                        <div class="mt-2 bg-white p-2 rounded border border-gray-200">計算式: ({{ calc.initCost.freeMonths }}ヶ月 − ご利用月数) × 単価</div>
-                        <p v-if="isMansion && tv !== 'none'" class="mt-2 text-gray-800 bg-gray-200 p-2 rounded">集合住宅割：最低利用期間6ヶ月、期間内解約は違約金{{ formatPrice(calc.initCost.mansionTvPenalty) }}円。</p>
-                    </div>
-                </div>
-            </div>
 
-            <div class="mt-8 pt-4 border-t-2 border-gray-400 text-center text-xs text-gray-600 font-bold">
-                本シミュレーション結果は目安であり、実際の請求金額と異なる場合がございます。
-            </div>
+                    <!-- フッター注記 -->
+                    <div class="mt-3 pt-1.5 border-t border-neutral-300 text-center text-[8.5px] text-muted">
+                        ※本シミュレーション結果は目安であり、工事環境やユニバーサルサービス料・NHK受信料等により実際の請求金額と異なる場合がございます。
+                    </div>
+
+                </div>
             </template>
         </div>
 

@@ -49,8 +49,8 @@
                         accentLight: '#fdf2f2',
                         ink: '#111111',
                         muted: '#666666',
-                        line: '#e5e5e5',
-                        surface: '#f7f7f7'
+                        line: '#e2e2e2',
+                        surface: '#f5f5f5'
                     },
                     fontFamily: {
                         sans: ['"Helvetica Neue"', 'Helvetica', 'Arial', '"Hiragino Kaku Gothic ProN"', '"Hiragino Sans"', 'Meiryo', 'sans-serif'],
@@ -62,7 +62,7 @@
     <style>
         [v-cloak] { display: none !important; }
         body {
-            background-color: #ffffff;
+            background-color: #f5f5f5;
             color: #111111;
             -webkit-font-smoothing: antialiased;
         }
@@ -88,7 +88,7 @@
         }
     </style>
 </head>
-<body class="bg-white text-ink pb-32 lg:pb-16">
+<body class="bg-surface text-ink pb-32 lg:pb-16">
 
     <div id="cdn-error" style="display:none;" class="bg-accent text-white font-medium text-center p-3 text-xs z-50 relative">
         必要なスクリプトの読み込みに失敗しました。インターネット接続を確認し、ページを再読み込みしてください。
@@ -99,13 +99,13 @@
         <!-- ==================== 画面表示エリア ==================== -->
         <div class="screen-only">
 
-            <!-- ミニマルヘッダー -->
-            <header class="border-b border-line bg-white">
+            <!-- ミニマルヘッダー（上部水色ライン） -->
+            <header class="border-t-4 border-brand border-b border-line bg-white">
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                     <div>
-                        <div class="flex items-center gap-2.5 mb-1.5">
-                            <span class="inline-block w-2.5 h-2.5 bg-accent"></span>
-                            <span class="text-[11px] tracking-[0.18em] text-muted uppercase font-medium">Price Simulator / 通常版</span>
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="inline-block w-2.5 h-2.5 bg-brand"></span>
+                            <span class="text-[11px] tracking-[0.18em] text-brandDark uppercase font-bold">Price Simulator / 通常版</span>
                         </div>
                         <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-ink">料金シミュレーター</h1>
                     </div>
@@ -114,115 +114,115 @@
             </header>
 
             <!-- メインコンテナ（lg未満: 1カラム / lg以上: 2カラム） -->
-            <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
+            <main class="max-w-6xl mx-auto px-3 sm:px-6 pt-5 sm:pt-8">
 
                 <!-- 通信エラー表示 -->
-                <div v-if="apiError" class="mb-6 border border-accent bg-accentLight text-accent text-xs sm:text-sm p-4">
+                <div v-if="apiError" class="mb-5 border border-accent bg-accentLight text-accent text-xs sm:text-sm p-4">
                     {{ apiError }}
                 </div>
 
-                <div class="lg:grid lg:grid-cols-12 lg:gap-12 items-start">
+                <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-start">
 
                     <!-- ==================== 左カラム：選択エリア ==================== -->
-                    <div class="lg:col-span-8 space-y-10 sm:space-y-12">
+                    <div class="lg:col-span-8 space-y-4 sm:space-y-5">
 
                         <!-- STEP 0: 契約パターン選択 -->
-                        <section class="pb-10 border-b border-line">
+                        <section class="bg-white border border-line p-5 sm:p-7">
                             <div class="mb-5">
-                                <div class="text-[11px] tracking-[0.16em] text-muted uppercase mb-1">00 / Contract Type</div>
+                                <div class="text-[11px] tracking-[0.16em] text-brand font-bold uppercase mb-1">00 / Contract Type</div>
                                 <h2 class="text-lg font-bold tracking-tight">ご契約の種類を選択</h2>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <button type="button" @click="selectPattern('new')"
                                         class="p-4 sm:p-5 text-left border transition-colors"
-                                        :class="contractPattern==='new' ? 'border-2 border-ink bg-white' : 'border-line bg-white hover:border-neutral-400'">
-                                    <div class="text-sm font-bold text-ink">戸建て 新規契約</div>
+                                        :class="contractPattern==='new' ? 'border-2 border-brand bg-brandLight' : 'border-line bg-white hover:border-brand/50'">
+                                    <div class="text-sm font-bold" :class="contractPattern==='new' ? 'text-brandDark' : 'text-ink'">戸建て 新規契約</div>
                                     <div class="text-xs text-muted mt-1.5 leading-relaxed">初めてご契約いただく方向け</div>
                                 </button>
                                 <button type="button" @click="selectPattern('add')"
                                         class="p-4 sm:p-5 text-left border transition-colors"
-                                        :class="contractPattern==='add' ? 'border-2 border-ink bg-white' : 'border-line bg-white hover:border-neutral-400'">
-                                    <div class="text-sm font-bold text-ink">戸建て 追加契約</div>
+                                        :class="contractPattern==='add' ? 'border-2 border-brand bg-brandLight' : 'border-line bg-white hover:border-brand/50'">
+                                    <div class="text-sm font-bold" :class="contractPattern==='add' ? 'text-brandDark' : 'text-ink'">戸建て 追加契約</div>
                                     <div class="text-xs text-muted mt-1.5 leading-relaxed">ご契約中の方のサービス追加・変更</div>
                                 </button>
                                 <button type="button" @click="selectPattern('mansion')"
                                         class="p-4 sm:p-5 text-left border transition-colors"
-                                        :class="contractPattern==='mansion' ? 'border-2 border-ink bg-white' : 'border-line bg-white hover:border-neutral-400'">
-                                    <div class="text-sm font-bold text-ink">マンションタイプ</div>
+                                        :class="contractPattern==='mansion' ? 'border-2 border-brand bg-brandLight' : 'border-line bg-white hover:border-brand/50'">
+                                    <div class="text-sm font-bold" :class="contractPattern==='mansion' ? 'text-brandDark' : 'text-ink'">マンションタイプ</div>
                                     <div class="text-xs text-muted mt-1.5 leading-relaxed">対応マンションにお住まいの方</div>
                                 </button>
                             </div>
                         </section>
 
-                        <div v-if="contractPattern" class="space-y-10 sm:space-y-12">
+                        <div v-if="contractPattern" class="space-y-4 sm:space-y-5">
 
                             <!-- STEP 0.5: 既存契約状況（追加契約のみ） -->
-                            <section v-if="isAdd" class="pb-10 border-b border-line">
+                            <section v-if="isAdd" class="bg-white border border-line p-5 sm:p-7">
                                 <div class="mb-6">
-                                    <div class="text-[11px] tracking-[0.16em] text-muted uppercase mb-1">Current Plan</div>
+                                    <div class="text-[11px] tracking-[0.16em] text-brand font-bold uppercase mb-1">Current Plan</div>
                                     <h2 class="text-lg font-bold tracking-tight">現在ご契約中のサービス状況</h2>
                                     <p class="text-xs text-muted mt-1.5 leading-relaxed">現在契約中のサービスと、継続または変更の希望を選択してください。月額合計は継続分を含む総額で計算されます。</p>
                                 </div>
 
-                                <div class="space-y-6">
+                                <div class="space-y-4">
                                     <!-- 既存 光テレビ -->
-                                    <div class="border border-line p-4 sm:p-5">
+                                    <div class="border border-line p-4">
                                         <div class="text-sm font-bold mb-3">光テレビ</div>
-                                        <div class="grid grid-cols-2 gap-2 text-xs mb-4">
+                                        <div class="grid grid-cols-2 gap-2 text-xs mb-3">
                                             <button type="button" @click="existingTv.has = false" class="py-3 border text-center transition-colors" :class="!existingTv.has ? 'border-ink bg-ink text-white font-bold' : 'border-line bg-white text-muted hover:border-neutral-400'">契約なし</button>
-                                            <button type="button" @click="existingTv.has = true" class="py-3 border text-center transition-colors" :class="existingTv.has ? 'border-ink bg-ink text-white font-bold' : 'border-line bg-white text-muted hover:border-neutral-400'">契約中</button>
+                                            <button type="button" @click="existingTv.has = true" class="py-3 border text-center transition-colors" :class="existingTv.has ? 'border-brand bg-brand text-white font-bold' : 'border-line bg-white text-muted hover:border-brand/50'">契約中</button>
                                         </div>
-                                        <div v-if="existingTv.has" class="space-y-3 pt-2 border-t border-line">
+                                        <div v-if="existingTv.has" class="space-y-3 pt-3 border-t border-line">
                                             <div class="flex flex-col sm:flex-row sm:items-center gap-2">
                                                 <span class="text-xs text-muted">現在のプラン</span>
-                                                <select v-model="existingTv.plan" class="border border-neutral-300 px-3 py-2 text-xs bg-white outline-none focus:border-ink">
+                                                <select v-model="existingTv.plan" class="border border-neutral-300 px-3 py-2 text-xs bg-white outline-none focus:border-brand">
                                                     <option v-for="key in ['premium','standard','bs','compact']" :key="key" :value="key">{{ tvLabel(key) }}</option>
                                                 </select>
                                             </div>
                                             <div class="grid grid-cols-2 gap-2 text-xs">
-                                                <button type="button" @click="existingTv.action = 'keep'" class="py-2.5 border text-center transition-colors" :class="existingTv.action==='keep' ? 'border-2 border-ink font-bold text-ink' : 'border-line text-muted hover:border-neutral-400'">このまま継続</button>
-                                                <button type="button" @click="existingTv.action = 'change'" class="py-2.5 border text-center transition-colors" :class="existingTv.action==='change' ? 'border-2 border-accent font-bold text-accent' : 'border-line text-muted hover:border-neutral-400'">プラン変更する</button>
+                                                <button type="button" @click="existingTv.action = 'keep'" class="py-2.5 border text-center transition-colors" :class="existingTv.action==='keep' ? 'border-2 border-brand bg-brandLight font-bold text-brandDark' : 'border-line text-muted hover:border-neutral-400'">このまま継続</button>
+                                                <button type="button" @click="existingTv.action = 'change'" class="py-2.5 border text-center transition-colors" :class="existingTv.action==='change' ? 'border-2 border-accent bg-accentLight font-bold text-accent' : 'border-line text-muted hover:border-neutral-400'">プラン変更する</button>
                                             </div>
                                         </div>
                                     </div>
 
                                     <!-- 既存 光インターネット -->
-                                    <div class="border border-line p-4 sm:p-5">
+                                    <div class="border border-line p-4">
                                         <div class="text-sm font-bold mb-3">光インターネット</div>
-                                        <div class="grid grid-cols-2 gap-2 text-xs mb-4">
+                                        <div class="grid grid-cols-2 gap-2 text-xs mb-3">
                                             <button type="button" @click="existingNet.has = false" class="py-3 border text-center transition-colors" :class="!existingNet.has ? 'border-ink bg-ink text-white font-bold' : 'border-line bg-white text-muted hover:border-neutral-400'">契約なし</button>
-                                            <button type="button" @click="existingNet.has = true" class="py-3 border text-center transition-colors" :class="existingNet.has ? 'border-ink bg-ink text-white font-bold' : 'border-line bg-white text-muted hover:border-neutral-400'">契約中</button>
+                                            <button type="button" @click="existingNet.has = true" class="py-3 border text-center transition-colors" :class="existingNet.has ? 'border-brand bg-brand text-white font-bold' : 'border-line bg-white text-muted hover:border-brand/50'">契約中</button>
                                         </div>
-                                        <div v-if="existingNet.has" class="space-y-3 pt-2 border-t border-line">
+                                        <div v-if="existingNet.has" class="space-y-3 pt-3 border-t border-line">
                                             <div class="flex flex-col sm:flex-row sm:items-center gap-2">
                                                 <span class="text-xs text-muted">現在のプラン</span>
-                                                <select v-model="existingNet.plan" class="border border-neutral-300 px-3 py-2 text-xs bg-white outline-none focus:border-ink">
+                                                <select v-model="existingNet.plan" class="border border-neutral-300 px-3 py-2 text-xs bg-white outline-none focus:border-brand">
                                                     <option v-for="key in ['net10g','net1g','net300m','net8m','net1m']" :key="key" :value="key">{{ netLabel(key) }}</option>
                                                 </select>
                                             </div>
                                             <div class="grid grid-cols-2 gap-2 text-xs">
-                                                <button type="button" @click="existingNet.action = 'keep'" class="py-2.5 border text-center transition-colors" :class="existingNet.action==='keep' ? 'border-2 border-ink font-bold text-ink' : 'border-line text-muted hover:border-neutral-400'">このまま継続</button>
-                                                <button type="button" @click="existingNet.action = 'change'" class="py-2.5 border text-center transition-colors" :class="existingNet.action==='change' ? 'border-2 border-accent font-bold text-accent' : 'border-line text-muted hover:border-neutral-400'">プラン変更する</button>
+                                                <button type="button" @click="existingNet.action = 'keep'" class="py-2.5 border text-center transition-colors" :class="existingNet.action==='keep' ? 'border-2 border-brand bg-brandLight font-bold text-brandDark' : 'border-line text-muted hover:border-neutral-400'">このまま継続</button>
+                                                <button type="button" @click="existingNet.action = 'change'" class="py-2.5 border text-center transition-colors" :class="existingNet.action==='change' ? 'border-2 border-accent bg-accentLight font-bold text-accent' : 'border-line text-muted hover:border-neutral-400'">プラン変更する</button>
                                             </div>
                                         </div>
                                     </div>
 
                                     <!-- 既存 光でんわ -->
-                                    <div class="border border-line p-4 sm:p-5">
+                                    <div class="border border-line p-4">
                                         <div class="text-sm font-bold mb-3">光でんわ</div>
                                         <div class="grid grid-cols-2 gap-2 text-xs">
                                             <button type="button" @click="existingTel.has = false" class="py-3 border text-center transition-colors" :class="!existingTel.has ? 'border-ink bg-ink text-white font-bold' : 'border-line bg-white text-muted hover:border-neutral-400'">契約なし</button>
-                                            <button type="button" @click="existingTel.has = true" class="py-3 border text-center transition-colors" :class="existingTel.has ? 'border-ink bg-ink text-white font-bold' : 'border-line bg-white text-muted hover:border-neutral-400'">契約中</button>
+                                            <button type="button" @click="existingTel.has = true" class="py-3 border text-center transition-colors" :class="existingTel.has ? 'border-brand bg-brand text-white font-bold' : 'border-line bg-white text-muted hover:border-brand/50'">契約中</button>
                                         </div>
                                     </div>
 
                                     <!-- 既存 ケーブルスマホ -->
-                                    <div class="border border-line p-4 sm:p-5">
+                                    <div class="border border-line p-4">
                                         <div class="text-sm font-bold mb-3">ケーブルスマホ（既存ご契約回線数：最大5回線）</div>
                                         <div class="flex flex-wrap gap-2">
                                             <button v-for="n in 6" :key="n" type="button" @click="setExistingMobileCount(n-1)"
                                                     class="w-11 h-11 border flex items-center justify-center text-sm num transition-colors"
-                                                    :class="(n-1)===existingMobileLinesCount ? 'border-ink bg-ink text-white font-bold' : 'border-line bg-white text-ink hover:border-neutral-400'">
+                                                    :class="(n-1)===existingMobileLinesCount ? 'border-brand bg-brand text-white font-bold' : 'border-line bg-white text-ink hover:border-brand/50'">
                                                 {{ n-1 }}
                                             </button>
                                         </div>
@@ -230,7 +230,7 @@
                                 </div>
                             </section>
 
-                            <div v-if="!calc" class="text-center text-muted text-sm py-12">
+                            <div v-if="!calc" class="bg-white border border-line text-center text-muted text-sm py-12">
                                 <span v-if="isLoading">計算中...</span>
                                 <span v-else>サーバーからの計算結果待機中です。</span>
                             </div>
@@ -238,16 +238,16 @@
                             <template v-else>
 
                             <!-- STEP 1: 光テレビ -->
-                            <section class="pb-10 border-b border-line">
-                                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+                            <section class="bg-white border border-line p-5 sm:p-7">
+                                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-5 border-b border-line">
                                     <div>
-                                        <div class="text-[11px] tracking-[0.16em] text-muted uppercase mb-1">01 / TV</div>
+                                        <div class="text-[11px] tracking-[0.16em] text-brand font-bold uppercase mb-1">01 / TV</div>
                                         <h2 class="text-lg font-bold tracking-tight flex items-center gap-2.5">
                                             光テレビ
-                                            <span v-if="calc.tv.statusLabel" class="text-[11px] font-normal px-2 py-0.5 border border-line text-muted">{{ calc.tv.statusLabel }}</span>
+                                            <span v-if="calc.tv.statusLabel" class="text-[11px] font-bold px-2 py-0.5 bg-brandLight text-brandDark">{{ calc.tv.statusLabel }}</span>
                                         </h2>
                                     </div>
-                                    <div class="text-sm num" :class="tv==='none' ? 'text-muted' : 'font-bold text-ink'">
+                                    <div class="text-sm num" :class="tv==='none' ? 'text-muted' : 'font-bold text-brandDark'">
                                         {{ tv==='none' ? '未選択' : (tvLabel(tv) + '  ' + formatPrice(calc.tv.basePrice) + '円/月') }}
                                     </div>
                                 </div>
@@ -265,9 +265,9 @@
                                         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
                                             <button type="button" v-for="opt in uiOptions.tv" :key="opt.key" @click="tv = opt.key"
                                                     class="p-3.5 border text-left transition-colors flex flex-col justify-between min-h-[76px]"
-                                                    :class="tv === opt.key ? 'border-2 border-ink bg-white' : 'border-line bg-white hover:border-neutral-400'">
-                                                <span class="text-xs sm:text-sm" :class="tv === opt.key ? 'font-bold text-ink' : 'text-ink'">{{ opt.label }}</span>
-                                                <span class="text-xs mt-2 block num" :class="tv === opt.key ? 'font-bold text-ink' : 'text-muted'">{{ opt.price === 0 ? '—' : formatPrice(opt.price) + '円' }}</span>
+                                                    :class="tv === opt.key ? 'border-2 border-brand bg-brandLight' : 'border-line bg-white hover:border-brand/50'">
+                                                <span class="text-xs sm:text-sm" :class="tv === opt.key ? 'font-bold text-brandDark' : 'text-ink'">{{ opt.label }}</span>
+                                                <span class="text-xs mt-2 block num" :class="tv === opt.key ? 'font-bold text-brandDark' : 'text-muted'">{{ opt.price === 0 ? '—' : formatPrice(opt.price) + '円' }}</span>
                                             </button>
                                         </div>
 
@@ -277,7 +277,7 @@
                                             </button>
                                         </div>
 
-                                        <p v-if="isAdd && tv !== 'none' && !existingTv.has" class="text-xs text-muted border-l-2 border-ink pl-3 py-0.5">
+                                        <p v-if="isAdd && tv !== 'none' && !existingTv.has" class="text-xs text-muted border-l-2 border-brand pl-3 py-0.5">
                                             新規追加のため工事費が発生しますが、{{ calc.initCost.freeMonths }}ヶ月継続利用で実質負担0円となります。
                                         </p>
                                         <p v-if="isMansion && tv !== 'none'" class="text-xs text-muted border-l-2 border-brand pl-3 py-0.5">
@@ -294,13 +294,13 @@
                                             </div>
                                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                                                 <button type="button" v-for="item in uiOptions.stb" :key="item.key" @click="stb = item.key"
-                                                        class="border p-3.5 text-left bg-white flex flex-col justify-between transition-colors"
-                                                        :class="stb === item.key ? 'border-2 border-ink' : 'border-line hover:border-neutral-400'">
+                                                        class="border p-3.5 text-left flex flex-col justify-between transition-colors"
+                                                        :class="stb === item.key ? 'border-2 border-brand bg-brandLight' : 'border-line bg-white hover:border-brand/50'">
                                                     <div>
-                                                        <div class="text-xs sm:text-sm" :class="stb === item.key ? 'font-bold text-ink' : 'text-ink'">{{ item.name }}</div>
+                                                        <div class="text-xs sm:text-sm" :class="stb === item.key ? 'font-bold text-brandDark' : 'text-ink'">{{ item.name }}</div>
                                                         <p class="text-[11px] text-muted mt-1.5 leading-relaxed">{{ item.desc }}</p>
                                                     </div>
-                                                    <div class="text-right text-xs num mt-3" :class="stb === item.key ? 'font-bold text-ink' : 'text-muted'">
+                                                    <div class="text-right text-xs num mt-3" :class="stb === item.key ? 'font-bold text-brandDark' : 'text-muted'">
                                                         {{ item.price === 0 ? '標準内蔵 (0円)' : '+' + formatPrice(item.price) + '円/月' }}
                                                     </div>
                                                 </button>
@@ -311,16 +311,16 @@
                             </section>
 
                             <!-- STEP 2: 光インターネット -->
-                            <section class="pb-10 border-b border-line">
-                                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+                            <section class="bg-white border border-line p-5 sm:p-7">
+                                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-5 border-b border-line">
                                     <div>
-                                        <div class="text-[11px] tracking-[0.16em] text-muted uppercase mb-1">02 / Internet</div>
+                                        <div class="text-[11px] tracking-[0.16em] text-brand font-bold uppercase mb-1">02 / Internet</div>
                                         <h2 class="text-lg font-bold tracking-tight flex items-center gap-2.5">
                                             光インターネット
-                                            <span v-if="calc.net.statusLabel" class="text-[11px] font-normal px-2 py-0.5 border border-line text-muted">{{ calc.net.statusLabel }}</span>
+                                            <span v-if="calc.net.statusLabel" class="text-[11px] font-bold px-2 py-0.5 bg-brandLight text-brandDark">{{ calc.net.statusLabel }}</span>
                                         </h2>
                                     </div>
-                                    <div class="text-sm num" :class="net==='none' ? 'text-muted' : 'font-bold text-ink'">
+                                    <div class="text-sm num" :class="net==='none' ? 'text-muted' : 'font-bold text-brandDark'">
                                         {{ net==='none' ? '未選択' : (netLabel(net) + '  ' + formatPrice(calc.net.basePrice) + '円/月') }}
                                     </div>
                                 </div>
@@ -338,12 +338,12 @@
                                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                                             <button type="button" v-for="opt in uiOptions.net" :key="opt.key" @click="net = opt.key"
                                                     class="p-3.5 border text-left transition-colors flex flex-col justify-between min-h-[76px]"
-                                                    :class="net === opt.key ? 'border-2 border-ink bg-white' : 'border-line bg-white hover:border-neutral-400'">
-                                                <span class="text-xs sm:text-sm" :class="net === opt.key ? 'font-bold text-ink' : 'text-ink'">{{ opt.label }}</span>
-                                                <span class="text-xs mt-2 block num" :class="net === opt.key ? 'font-bold text-ink' : 'text-muted'">{{ opt.price === 0 ? '—' : formatPrice(opt.price) + '円' }}</span>
+                                                    :class="net === opt.key ? 'border-2 border-brand bg-brandLight' : 'border-line bg-white hover:border-brand/50'">
+                                                <span class="text-xs sm:text-sm" :class="net === opt.key ? 'font-bold text-brandDark' : 'text-ink'">{{ opt.label }}</span>
+                                                <span class="text-xs mt-2 block num" :class="net === opt.key ? 'font-bold text-brandDark' : 'text-muted'">{{ opt.price === 0 ? '—' : formatPrice(opt.price) + '円' }}</span>
                                             </button>
                                         </div>
-                                        <p v-if="isAdd && net !== 'none' && !existingNet.has" class="text-xs text-muted border-l-2 border-ink pl-3 py-0.5">
+                                        <p v-if="isAdd && net !== 'none' && !existingNet.has" class="text-xs text-muted border-l-2 border-brand pl-3 py-0.5">
                                             新規追加のため工事費が発生しますが、{{ calc.initCost.freeMonths }}ヶ月継続利用で実質負担0円となります。
                                         </p>
                                         <p v-if="isMansion" class="text-xs text-muted leading-relaxed">
@@ -353,9 +353,9 @@
 
                                     <!-- 継続割 -->
                                     <transition name="fade">
-                                        <div v-if="!isMansion && ['net10g', 'net1g', 'net300m'].includes(net)" class="p-4 bg-surface border border-line">
+                                        <div v-if="!isMansion && ['net10g', 'net1g', 'net300m'].includes(net)" class="p-4 border transition-colors" :class="isKeizokuWari ? 'border-brand bg-brandLight/60' : 'border-line bg-surface'">
                                             <label class="flex items-start gap-3 cursor-pointer">
-                                                <input type="checkbox" v-model="isKeizokuWari" class="w-4 h-4 mt-0.5 accent-ink">
+                                                <input type="checkbox" v-model="isKeizokuWari" class="w-4 h-4 mt-0.5 accent-brand">
                                                 <div class="flex-1">
                                                     <div class="text-sm font-bold text-ink flex flex-wrap items-center gap-2">
                                                         <span>継続割を申し込む</span>
@@ -373,44 +373,44 @@
                                             <summary class="py-3.5 flex justify-between items-center cursor-pointer select-none">
                                                 <span class="text-xs font-bold tracking-wide text-ink">
                                                     ネットオプションを追加
-                                                    <span v-if="router || netOps.jSafe || netOps.spamFilter || netOps.addMail" class="ml-2 text-brandDark font-normal">（選択中）</span>
+                                                    <span v-if="router || netOps.jSafe || netOps.spamFilter || netOps.addMail" class="ml-2 text-brandDark font-bold">（選択中）</span>
                                                 </span>
                                                 <span class="accordion-icon text-lg leading-none text-muted transition-transform">+</span>
                                             </summary>
                                             <div class="pb-4 divide-y divide-line text-xs sm:text-sm">
                                                 <label class="flex justify-between items-center gap-3 py-3 cursor-pointer">
                                                     <div class="flex items-start gap-3">
-                                                        <input type="checkbox" v-model="router" class="w-4 h-4 mt-0.5 accent-ink">
+                                                        <input type="checkbox" v-model="router" class="w-4 h-4 mt-0.5 accent-brand">
                                                         <div>
-                                                            <span :class="router ? 'font-bold text-ink' : 'text-ink'">iCNメッシュWi-Fi</span>
+                                                            <span :class="router ? 'font-bold text-brandDark' : 'text-ink'">iCNメッシュWi-Fi</span>
                                                             <span class="text-[11px] text-muted block mt-0.5">ルーターレンタル（ご自身で用意された場合は不要）</span>
                                                         </div>
                                                     </div>
                                                     <div class="text-right shrink-0 num">
-                                                        <span :class="router ? 'font-bold text-ink' : 'text-muted'">+{{ formatPrice(calc.net.potentialRouterPrice) }}円</span>
+                                                        <span :class="router ? 'font-bold text-brandDark' : 'text-muted'">+{{ formatPrice(calc.net.potentialRouterPrice) }}円</span>
                                                         <span v-if="!isMansion && net==='net1g'&&isKeizokuWari" class="text-accent text-[11px] block">光1G継続割値引</span>
                                                     </div>
                                                 </label>
                                                 <label class="flex justify-between items-center gap-3 py-3 cursor-pointer">
                                                     <div class="flex items-center gap-3">
-                                                        <input type="checkbox" v-model="netOps.jSafe" class="w-4 h-4 accent-ink">
-                                                        <span :class="netOps.jSafe ? 'font-bold text-ink' : 'text-ink'">J-SAFE（セキュリティソフト）</span>
+                                                        <input type="checkbox" v-model="netOps.jSafe" class="w-4 h-4 accent-brand">
+                                                        <span :class="netOps.jSafe ? 'font-bold text-brandDark' : 'text-ink'">J-SAFE（セキュリティソフト）</span>
                                                     </div>
-                                                    <span class="num shrink-0" :class="netOps.jSafe ? 'font-bold text-ink' : 'text-muted'">+{{ formatPrice(uiOptions.netAddOns.jSafe) }}円</span>
+                                                    <span class="num shrink-0" :class="netOps.jSafe ? 'font-bold text-brandDark' : 'text-muted'">+{{ formatPrice(uiOptions.netAddOns.jSafe) }}円</span>
                                                 </label>
                                                 <label class="flex justify-between items-center gap-3 py-3 cursor-pointer">
                                                     <div class="flex items-center gap-3">
-                                                        <input type="checkbox" v-model="netOps.spamFilter" class="w-4 h-4 accent-ink">
-                                                        <span :class="netOps.spamFilter ? 'font-bold text-ink' : 'text-ink'">迷惑メールフィルタ</span>
+                                                        <input type="checkbox" v-model="netOps.spamFilter" class="w-4 h-4 accent-brand">
+                                                        <span :class="netOps.spamFilter ? 'font-bold text-brandDark' : 'text-ink'">迷惑メールフィルタ</span>
                                                     </div>
-                                                    <span class="num shrink-0" :class="netOps.spamFilter ? 'font-bold text-ink' : 'text-muted'">+{{ formatPrice(uiOptions.netAddOns.spamFilter) }}円</span>
+                                                    <span class="num shrink-0" :class="netOps.spamFilter ? 'font-bold text-brandDark' : 'text-muted'">+{{ formatPrice(uiOptions.netAddOns.spamFilter) }}円</span>
                                                 </label>
                                                 <label class="flex justify-between items-center gap-3 py-3 cursor-pointer">
                                                     <div class="flex items-center gap-3">
-                                                        <input type="checkbox" v-model="netOps.addMail" class="w-4 h-4 accent-ink">
-                                                        <span :class="netOps.addMail ? 'font-bold text-ink' : 'text-ink'">追加メールアカウント</span>
+                                                        <input type="checkbox" v-model="netOps.addMail" class="w-4 h-4 accent-brand">
+                                                        <span :class="netOps.addMail ? 'font-bold text-brandDark' : 'text-ink'">追加メールアカウント</span>
                                                     </div>
-                                                    <span class="num shrink-0" :class="netOps.addMail ? 'font-bold text-ink' : 'text-muted'">+{{ formatPrice(uiOptions.netAddOns.addMail) }}円</span>
+                                                    <span class="num shrink-0" :class="netOps.addMail ? 'font-bold text-brandDark' : 'text-muted'">+{{ formatPrice(uiOptions.netAddOns.addMail) }}円</span>
                                                 </label>
                                             </div>
                                         </details>
@@ -419,33 +419,33 @@
                             </section>
 
                             <!-- STEP 3: 光でんわ -->
-                            <section v-if="!isMansion" class="pb-10 border-b border-line">
-                                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+                            <section v-if="!isMansion" class="bg-white border border-line p-5 sm:p-7">
+                                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-5 border-b border-line">
                                     <div>
-                                        <div class="text-[11px] tracking-[0.16em] text-muted uppercase mb-1">03 / Phone</div>
+                                        <div class="text-[11px] tracking-[0.16em] text-brand font-bold uppercase mb-1">03 / Phone</div>
                                         <h2 class="text-lg font-bold tracking-tight flex items-center gap-2.5">
                                             光でんわ（ケーブルプラス電話）
-                                            <span v-if="calc.tel.statusLabel" class="text-[11px] font-normal px-2 py-0.5 border border-line text-muted">{{ calc.tel.statusLabel }}</span>
+                                            <span v-if="calc.tel.statusLabel" class="text-[11px] font-bold px-2 py-0.5 bg-brandLight text-brandDark">{{ calc.tel.statusLabel }}</span>
                                         </h2>
                                     </div>
-                                    <div class="text-sm num" :class="!tel ? 'text-muted' : 'font-bold text-ink'">
+                                    <div class="text-sm num" :class="!tel ? 'text-muted' : 'font-bold text-brandDark'">
                                         {{ tel ? ('加入  +' + formatPrice(uiOptions.telBase) + '円/月') : '未選択' }}
                                     </div>
                                 </div>
 
                                 <div class="space-y-4">
-                                    <label class="flex items-start gap-3 p-4 border cursor-pointer transition-colors" :class="tel ? 'border-2 border-ink bg-white' : 'border-line bg-white hover:border-neutral-400'">
-                                        <input type="checkbox" v-model="tel" class="w-4 h-4 mt-1 accent-ink">
+                                    <label class="flex items-start gap-3 p-4 border cursor-pointer transition-colors" :class="tel ? 'border-2 border-brand bg-brandLight' : 'border-line bg-white hover:border-brand/50'">
+                                        <input type="checkbox" v-model="tel" class="w-4 h-4 mt-1 accent-brand">
                                         <div class="flex-1">
                                             <div class="flex justify-between items-baseline gap-2">
-                                                <span class="text-sm font-bold text-ink">ケーブルプラス電話 基本料</span>
-                                                <span class="text-xs font-bold num text-ink">+{{ formatPrice(uiOptions.telBase) }}円/月</span>
+                                                <span class="text-sm font-bold" :class="tel ? 'text-brandDark' : 'text-ink'">ケーブルプラス電話 基本料</span>
+                                                <span class="text-xs font-bold num" :class="tel ? 'text-brandDark' : 'text-ink'">+{{ formatPrice(uiOptions.telBase) }}円/月</span>
                                             </div>
                                             <p class="text-xs text-muted mt-1">全国のケーブルプラス電話同士は通話無料。迷惑電話自動ブロック対応（無料・要別途申込）。</p>
                                         </div>
                                     </label>
 
-                                    <p v-if="isAdd && tel && !existingTel.has" class="text-xs text-muted border-l-2 border-ink pl-3 py-0.5">
+                                    <p v-if="isAdd && tel && !existingTel.has" class="text-xs text-muted border-l-2 border-brand pl-3 py-0.5">
                                         新規追加のため工事費{{ formatPrice(calc.initCost.telFee) }}円が発生します（{{ calc.initCost.freeMonths }}ヶ月継続利用で実質0円）。
                                     </p>
 
@@ -455,17 +455,17 @@
                                             <summary class="py-3.5 flex justify-between items-center cursor-pointer select-none">
                                                 <span class="text-xs font-bold tracking-wide text-ink">
                                                     電話オプションを追加
-                                                    <span v-if="telOps.pack || telOps.disp || telOps.req || telOps.catchDisp || telOps.catchCall || telOps.transfer" class="ml-2 text-brandDark font-normal">（選択中）</span>
+                                                    <span v-if="telOps.pack || telOps.disp || telOps.req || telOps.catchDisp || telOps.catchCall || telOps.transfer" class="ml-2 text-brandDark font-bold">（選択中）</span>
                                                 </span>
                                                 <span class="accordion-icon text-lg leading-none text-muted transition-transform">+</span>
                                             </summary>
                                             <div class="pb-4 space-y-2 text-xs sm:text-sm">
-                                                <label class="flex justify-between items-center p-3 border cursor-pointer" :class="telOps.pack ? 'border-2 border-ink bg-surface' : 'border-line bg-white'">
+                                                <label class="flex justify-between items-center p-3 border cursor-pointer" :class="telOps.pack ? 'border-2 border-brand bg-brandLight' : 'border-line bg-white'">
                                                     <div class="flex items-center gap-3">
-                                                        <input type="checkbox" v-model="telOps.pack" class="w-4 h-4 accent-ink">
-                                                        <span class="font-bold text-ink">オプションお得パック（4点セット）</span>
+                                                        <input type="checkbox" v-model="telOps.pack" class="w-4 h-4 accent-brand">
+                                                        <span class="font-bold" :class="telOps.pack ? 'text-brandDark' : 'text-ink'">オプションお得パック（4点セット）</span>
                                                     </div>
-                                                    <span class="num font-bold text-ink">
+                                                    <span class="num font-bold" :class="telOps.pack ? 'text-brandDark' : 'text-ink'">
                                                         <span class="line-through text-muted font-normal text-xs mr-1.5">{{ formatPrice(uiOptions.telOptions.pack.originalPrice) }}円</span>
                                                         +{{ formatPrice(uiOptions.telOptions.pack.price) }}円
                                                     </span>
@@ -473,26 +473,26 @@
 
                                                 <div class="divide-y divide-line pl-3">
                                                     <label class="flex justify-between items-center py-2.5" :class="telOps.pack ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'">
-                                                        <div class="flex items-center gap-3"><input type="checkbox" v-model="telOps.disp" :disabled="telOps.pack" class="w-4 h-4 accent-ink"><span>発信番号表示</span></div>
+                                                        <div class="flex items-center gap-3"><input type="checkbox" v-model="telOps.disp" :disabled="telOps.pack" class="w-4 h-4 accent-brand"><span>発信番号表示</span></div>
                                                         <span class="num text-muted">+{{ formatPrice(uiOptions.telOptions.disp.price) }}円</span>
                                                     </label>
                                                     <label class="flex justify-between items-center py-2.5" :class="telOps.pack ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'">
-                                                        <div class="flex items-center gap-3"><input type="checkbox" v-model="telOps.req" :disabled="telOps.pack" class="w-4 h-4 accent-ink"><span>番号通知リクエスト</span></div>
+                                                        <div class="flex items-center gap-3"><input type="checkbox" v-model="telOps.req" :disabled="telOps.pack" class="w-4 h-4 accent-brand"><span>番号通知リクエスト</span></div>
                                                         <span class="num text-muted">+{{ formatPrice(uiOptions.telOptions.req.price) }}円</span>
                                                     </label>
                                                     <label class="flex justify-between items-center py-2.5" :class="telOps.pack ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'">
-                                                        <div class="flex items-center gap-3"><input type="checkbox" v-model="telOps.catchDisp" :disabled="telOps.pack" class="w-4 h-4 accent-ink"><span>割込番号表示</span></div>
+                                                        <div class="flex items-center gap-3"><input type="checkbox" v-model="telOps.catchDisp" :disabled="telOps.pack" class="w-4 h-4 accent-brand"><span>割込番号表示</span></div>
                                                         <span class="num text-muted">+{{ formatPrice(uiOptions.telOptions.catchDisp.price) }}円</span>
                                                     </label>
                                                     <label class="flex justify-between items-center py-2.5" :class="telOps.pack ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'">
-                                                        <div class="flex items-center gap-3"><input type="checkbox" v-model="telOps.catchCall" :disabled="telOps.pack" class="w-4 h-4 accent-ink"><span>割込通話</span></div>
+                                                        <div class="flex items-center gap-3"><input type="checkbox" v-model="telOps.catchCall" :disabled="telOps.pack" class="w-4 h-4 accent-brand"><span>割込通話</span></div>
                                                         <span class="num text-muted">+{{ formatPrice(uiOptions.telOptions.catchCall.price) }}円</span>
                                                     </label>
                                                 </div>
 
                                                 <label class="flex justify-between items-center p-3 border-t border-line cursor-pointer">
-                                                    <div class="flex items-center gap-3"><input type="checkbox" v-model="telOps.transfer" class="w-4 h-4 accent-ink"><span :class="telOps.transfer ? 'font-bold text-ink' : 'text-ink'">着信転送</span></div>
-                                                    <span class="num" :class="telOps.transfer ? 'font-bold text-ink' : 'text-muted'">+{{ formatPrice(uiOptions.telOptions.transfer.price) }}円</span>
+                                                    <div class="flex items-center gap-3"><input type="checkbox" v-model="telOps.transfer" class="w-4 h-4 accent-brand"><span :class="telOps.transfer ? 'font-bold text-brandDark' : 'text-ink'">着信転送</span></div>
+                                                    <span class="num" :class="telOps.transfer ? 'font-bold text-brandDark' : 'text-muted'">+{{ formatPrice(uiOptions.telOptions.transfer.price) }}円</span>
                                                 </label>
                                             </div>
                                         </details>
@@ -501,13 +501,13 @@
                             </section>
 
                             <!-- STEP 4: 動画配信サービス -->
-                            <section class="pb-10 border-b border-line">
-                                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+                            <section class="bg-white border border-line p-5 sm:p-7">
+                                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-5 border-b border-line">
                                     <div>
-                                        <div class="text-[11px] tracking-[0.16em] text-muted uppercase mb-1">04 / Video Streaming</div>
+                                        <div class="text-[11px] tracking-[0.16em] text-brand font-bold uppercase mb-1">04 / Video Streaming</div>
                                         <h2 class="text-lg font-bold tracking-tight">動画配信サービス</h2>
                                     </div>
-                                    <div class="text-sm num" :class="calc.ott.total > 0 ? 'font-bold text-ink' : 'text-muted'">
+                                    <div class="text-sm num" :class="calc.ott.total > 0 ? 'font-bold text-brandDark' : 'text-muted'">
                                         {{ calc.ott.total > 0 ? '+' + formatPrice(calc.ott.total) + '円/月' : '未選択' }}
                                     </div>
                                 </div>
@@ -519,22 +519,22 @@
                                 </p>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                                    <label class="flex justify-between items-center p-3.5 border cursor-pointer transition-colors" :class="ottHulu ? 'border-2 border-ink bg-white' : 'border-line hover:border-neutral-400'">
-                                        <div class="flex items-center gap-2.5"><input type="checkbox" v-model="ottHulu" class="w-4 h-4 accent-ink"><span class="text-sm" :class="ottHulu ? 'font-bold' : ''">{{ ottOption('hulu').label }}</span></div>
-                                        <span class="text-xs num" :class="ottHulu ? 'font-bold text-ink' : 'text-muted'">+{{ formatPrice(ottOption('hulu').price) }}円</span>
+                                    <label class="flex justify-between items-center p-3.5 border cursor-pointer transition-colors" :class="ottHulu ? 'border-2 border-brand bg-brandLight' : 'border-line bg-white hover:border-brand/50'">
+                                        <div class="flex items-center gap-2.5"><input type="checkbox" v-model="ottHulu" class="w-4 h-4 accent-brand"><span class="text-sm" :class="ottHulu ? 'font-bold text-brandDark' : 'text-ink'">{{ ottOption('hulu').label }}</span></div>
+                                        <span class="text-xs num" :class="ottHulu ? 'font-bold text-brandDark' : 'text-muted'">+{{ formatPrice(ottOption('hulu').price) }}円</span>
                                     </label>
-                                    <label class="flex justify-between items-center p-3.5 border cursor-pointer transition-colors" :class="ottFod ? 'border-2 border-ink bg-white' : 'border-line hover:border-neutral-400'">
-                                        <div class="flex items-center gap-2.5"><input type="checkbox" v-model="ottFod" class="w-4 h-4 accent-ink"><span class="text-sm" :class="ottFod ? 'font-bold' : ''">{{ ottOption('fod').label }}</span></div>
-                                        <span class="text-xs num" :class="ottFod ? 'font-bold text-ink' : 'text-muted'">+{{ formatPrice(ottOption('fod').price) }}円</span>
+                                    <label class="flex justify-between items-center p-3.5 border cursor-pointer transition-colors" :class="ottFod ? 'border-2 border-brand bg-brandLight' : 'border-line bg-white hover:border-brand/50'">
+                                        <div class="flex items-center gap-2.5"><input type="checkbox" v-model="ottFod" class="w-4 h-4 accent-brand"><span class="text-sm" :class="ottFod ? 'font-bold text-brandDark' : 'text-ink'">{{ ottOption('fod').label }}</span></div>
+                                        <span class="text-xs num" :class="ottFod ? 'font-bold text-brandDark' : 'text-muted'">+{{ formatPrice(ottOption('fod').price) }}円</span>
                                     </label>
-                                    <label class="flex justify-between items-center p-3.5 border cursor-pointer transition-colors" :class="ottUnext ? 'border-2 border-ink bg-white' : 'border-line hover:border-neutral-400'">
-                                        <div class="flex items-center gap-2.5"><input type="checkbox" v-model="ottUnext" class="w-4 h-4 accent-ink"><span class="text-sm" :class="ottUnext ? 'font-bold' : ''">{{ ottOption('unext').label }}</span></div>
-                                        <span class="text-xs num" :class="ottUnext ? 'font-bold text-ink' : 'text-muted'">+{{ formatPrice(ottOption('unext').price) }}円</span>
+                                    <label class="flex justify-between items-center p-3.5 border cursor-pointer transition-colors" :class="ottUnext ? 'border-2 border-brand bg-brandLight' : 'border-line bg-white hover:border-brand/50'">
+                                        <div class="flex items-center gap-2.5"><input type="checkbox" v-model="ottUnext" class="w-4 h-4 accent-brand"><span class="text-sm" :class="ottUnext ? 'font-bold text-brandDark' : 'text-ink'">{{ ottOption('unext').label }}</span></div>
+                                        <span class="text-xs num" :class="ottUnext ? 'font-bold text-brandDark' : 'text-muted'">+{{ formatPrice(ottOption('unext').price) }}円</span>
                                     </label>
                                 </div>
 
                                 <transition name="fade">
-                                    <div v-if="calc.moviePackDiscount < 0" class="mt-4 py-3 px-4 bg-surface border-l-2 border-accent flex justify-between items-center text-sm">
+                                    <div v-if="calc.moviePackDiscount < 0" class="mt-4 py-3 px-4 bg-accentLight border-l-2 border-accent flex justify-between items-center text-sm">
                                         <span class="font-bold text-ink">iCN動画パック割 適用</span>
                                         <span class="font-bold text-accent text-base num">{{ formatPrice(calc.moviePackDiscount) }}円/月</span>
                                     </div>
@@ -542,13 +542,13 @@
                             </section>
 
                             <!-- STEP 5: ケーブルスマホ -->
-                            <section class="pb-10 border-b border-line">
-                                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+                            <section class="bg-white border border-line p-5 sm:p-7">
+                                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-5 border-b border-line">
                                     <div>
-                                        <div class="text-[11px] tracking-[0.16em] text-muted uppercase mb-1">05 / Mobile</div>
+                                        <div class="text-[11px] tracking-[0.16em] text-brand font-bold uppercase mb-1">05 / Mobile</div>
                                         <h2 class="text-lg font-bold tracking-tight">ケーブルスマホ（最大5回線）</h2>
                                     </div>
-                                    <div class="text-sm num" :class="calc.mobile.total > 0 ? 'font-bold text-ink' : 'text-muted'">
+                                    <div class="text-sm num" :class="calc.mobile.total > 0 ? 'font-bold text-brandDark' : 'text-muted'">
                                         {{ calc.mobile.total > 0 ? '+' + formatPrice(calc.mobile.total) + '円/月' : '未選択' }}
                                     </div>
                                 </div>
@@ -558,7 +558,7 @@
                                     <div class="flex flex-wrap gap-2">
                                         <button type="button" v-for="n in 6" :key="n" @click="setMobileCount(n-1)"
                                                 class="w-11 h-11 border flex items-center justify-center text-sm num transition-colors"
-                                                :class="(n-1) === mobileLines.length ? 'border-ink bg-ink text-white font-bold' : 'border-line bg-white text-ink hover:border-neutral-400'">
+                                                :class="(n-1) === mobileLines.length ? 'border-brand bg-brand text-white font-bold' : 'border-line bg-white text-ink hover:border-brand/50'">
                                             {{ n-1 }}
                                         </button>
                                     </div>
@@ -570,7 +570,7 @@
                                         <div class="flex flex-wrap gap-2">
                                             <button type="button" v-for="n in (6 - existingMobileLinesCount)" :key="n" @click="setMobileCount(n-1)"
                                                     class="w-11 h-11 border flex items-center justify-center text-sm num transition-colors"
-                                                    :class="(n-1) === newMobileLinesCount ? 'border-ink bg-ink text-white font-bold' : 'border-line bg-white text-ink hover:border-neutral-400'">
+                                                    :class="(n-1) === newMobileLinesCount ? 'border-brand bg-brand text-white font-bold' : 'border-line bg-white text-ink hover:border-brand/50'">
                                                 {{ n-1 }}
                                             </button>
                                         </div>
@@ -578,7 +578,7 @@
                                     <p class="text-xs text-muted">※既存回線と合わせて最大5回線まで指定可能です。</p>
                                 </div>
 
-                                <div class="space-y-6">
+                                <div class="space-y-5">
                                     <div v-for="(line, index) in mobileLines" :key="index" class="border border-line">
                                         <div class="bg-surface px-4 py-3 border-b border-line flex justify-between items-center">
                                             <div class="flex items-center gap-2.5">
@@ -586,9 +586,9 @@
                                                 <span v-if="line.source==='existing'" class="text-[11px] px-2 py-0.5 border border-neutral-300 bg-white text-muted">
                                                     既存回線・{{ line.status === 'keep' ? '変更なし' : 'プラン変更' }}
                                                 </span>
-                                                <span v-else-if="isAdd" class="text-[11px] px-2 py-0.5 bg-ink text-white">新規追加</span>
+                                                <span v-else-if="isAdd" class="text-[11px] px-2 py-0.5 bg-brand text-white font-bold">新規追加</span>
                                             </div>
-                                            <span class="text-sm font-bold num text-ink">{{ formatPrice(lineCalc(index).total) }}円/月</span>
+                                            <span class="text-sm font-bold num text-brandDark">{{ formatPrice(lineCalc(index).total) }}円/月</span>
                                         </div>
 
                                         <div class="p-4 sm:p-5 space-y-6 bg-white">
@@ -604,9 +604,9 @@
                                                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                                                         <button type="button" v-for="opt in uiOptions.mobilePlans" :key="opt.key" @click="line.plan = opt.key"
                                                                 class="p-3 border text-left transition-colors flex flex-col justify-between"
-                                                                :class="line.plan === opt.key ? 'border-2 border-ink bg-white' : 'border-line hover:border-neutral-400'">
-                                                            <span class="text-xs" :class="line.plan === opt.key ? 'font-bold' : ''">{{ opt.label }}</span>
-                                                            <span class="text-xs mt-1.5 num" :class="line.plan === opt.key ? 'font-bold text-ink' : 'text-muted'">{{ formatPrice(opt.price) }}円</span>
+                                                                :class="line.plan === opt.key ? 'border-2 border-brand bg-brandLight' : 'border-line bg-white hover:border-brand/50'">
+                                                            <span class="text-xs" :class="line.plan === opt.key ? 'font-bold text-brandDark' : 'text-ink'">{{ opt.label }}</span>
+                                                            <span class="text-xs mt-1.5 num" :class="line.plan === opt.key ? 'font-bold text-brandDark' : 'text-muted'">{{ formatPrice(opt.price) }}円</span>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -615,11 +615,11 @@
                                                     <div class="text-xs font-bold mb-2.5">現在の通話定額・安心パック</div>
                                                     <div class="space-y-2.5">
                                                         <div class="grid grid-cols-3 gap-2 text-xs">
-                                                            <button type="button" @click="line.call = 'none'" class="py-2.5 px-2 border text-center" :class="line.call === 'none' ? 'border-2 border-ink font-bold' : 'border-line text-muted'">定額なし</button>
-                                                            <button type="button" @click="line.call = '10min'" class="py-2.5 px-2 border text-center num" :class="line.call === '10min' ? 'border-2 border-ink font-bold' : 'border-line text-muted'">10分 (+{{ formatPrice(uiOptions.mobileCallOptions['10min']) }}円)</button>
-                                                            <button type="button" @click="line.call = 'unlimited'" class="py-2.5 px-2 border text-center num" :class="line.call === 'unlimited' ? 'border-2 border-ink font-bold' : 'border-line text-muted'">かけ放題 (+{{ formatPrice(uiOptions.mobileCallOptions.unlimited) }}円)</button>
+                                                            <button type="button" @click="line.call = 'none'" class="py-2.5 px-2 border text-center" :class="line.call === 'none' ? 'border-2 border-ink bg-surface font-bold text-ink' : 'border-line text-muted'">定額なし</button>
+                                                            <button type="button" @click="line.call = '10min'" class="py-2.5 px-2 border text-center num" :class="line.call === '10min' ? 'border-2 border-brand bg-brandLight font-bold text-brandDark' : 'border-line text-muted'">10分 (+{{ formatPrice(uiOptions.mobileCallOptions['10min']) }}円)</button>
+                                                            <button type="button" @click="line.call = 'unlimited'" class="py-2.5 px-2 border text-center num" :class="line.call === 'unlimited' ? 'border-2 border-brand bg-brandLight font-bold text-brandDark' : 'border-line text-muted'">かけ放題 (+{{ formatPrice(uiOptions.mobileCallOptions.unlimited) }}円)</button>
                                                         </div>
-                                                        <select v-model="line.support" class="border border-neutral-300 px-3 py-2.5 w-full bg-white text-xs outline-none focus:border-ink">
+                                                        <select v-model="line.support" class="border border-neutral-300 px-3 py-2.5 w-full bg-white text-xs outline-none focus:border-brand">
                                                             <option value="none">安心パック・端末保証 なし</option>
                                                             <option value="packA">安心パックA (+{{ formatPrice(uiOptions.mobileSupportOptions.packA) }}円)</option>
                                                             <option value="packB">安心パックB for a/i (+{{ formatPrice(uiOptions.mobileSupportOptions.packB) }}円)</option>
@@ -631,18 +631,18 @@
                                                 <div>
                                                     <div class="text-xs font-bold mb-2.5">現在の端末購入設定</div>
                                                     <div class="grid grid-cols-2 gap-2 text-xs mb-3">
-                                                        <button type="button" @click="line.deviceBuy = 'no'" class="py-2.5 border text-center" :class="line.deviceBuy === 'no' ? 'border-2 border-ink font-bold' : 'border-line text-muted'">持込（購入しない）</button>
-                                                        <button type="button" @click="line.deviceBuy = 'yes'" class="py-2.5 border text-center" :class="line.deviceBuy === 'yes' ? 'border-2 border-ink font-bold' : 'border-line text-muted'">端末を購入する</button>
+                                                        <button type="button" @click="line.deviceBuy = 'no'" class="py-2.5 border text-center" :class="line.deviceBuy === 'no' ? 'border-2 border-ink bg-surface font-bold text-ink' : 'border-line text-muted'">持込（購入しない）</button>
+                                                        <button type="button" @click="line.deviceBuy = 'yes'" class="py-2.5 border text-center" :class="line.deviceBuy === 'yes' ? 'border-2 border-brand bg-brandLight font-bold text-brandDark' : 'border-line text-muted'">端末を購入する</button>
                                                     </div>
                                                     <transition name="fade">
                                                         <div v-if="line.deviceBuy === 'yes'" class="bg-surface p-3.5 border border-line space-y-3">
-                                                            <select v-model="line.device" class="border border-neutral-300 px-3 py-2.5 w-full bg-white text-xs font-bold outline-none focus:border-ink">
+                                                            <select v-model="line.device" class="border border-neutral-300 px-3 py-2.5 w-full bg-white text-xs font-bold outline-none focus:border-brand">
                                                                 <option v-for="dev in uiOptions.devices" :key="dev.key" :value="dev.key">{{ dev.name }} (一括: {{ formatPrice(dev.price) }}円)</option>
                                                             </select>
                                                             <div class="grid grid-cols-3 gap-2 text-xs" v-if="deviceInfo(line.device)">
-                                                                <button type="button" @click="line.devicePay = '1'" class="p-2.5 border text-center bg-white" :class="line.devicePay === '1' ? 'border-2 border-ink font-bold' : 'border-line text-muted'">一括払い<br><span class="num text-ink font-bold mt-0.5 block">{{ formatPrice(deviceInfo(line.device).price) }}円</span></button>
-                                                                <button type="button" @click="line.devicePay = '24'" class="p-2.5 border text-center bg-white" :class="line.devicePay === '24' ? 'border-2 border-ink font-bold' : 'border-line text-muted'">24回払い<br><span class="num text-ink font-bold mt-0.5 block">+{{ formatPrice(deviceInfo(line.device).pay24) }}円/月</span></button>
-                                                                <button type="button" @click="line.devicePay = '48'" class="p-2.5 border text-center bg-white" :class="line.devicePay === '48' ? 'border-2 border-ink font-bold' : 'border-line text-muted'">48回払い<br><span class="num text-ink font-bold mt-0.5 block">+{{ formatPrice(deviceInfo(line.device).pay48) }}円/月</span></button>
+                                                                <button type="button" @click="line.devicePay = '1'" class="p-2.5 border text-center" :class="line.devicePay === '1' ? 'border-2 border-brand bg-brandLight font-bold text-brandDark' : 'border-line bg-white text-muted'">一括払い<br><span class="num text-ink font-bold mt-0.5 block">{{ formatPrice(deviceInfo(line.device).price) }}円</span></button>
+                                                                <button type="button" @click="line.devicePay = '24'" class="p-2.5 border text-center" :class="line.devicePay === '24' ? 'border-2 border-brand bg-brandLight font-bold text-brandDark' : 'border-line bg-white text-muted'">24回払い<br><span class="num text-ink font-bold mt-0.5 block">+{{ formatPrice(deviceInfo(line.device).pay24) }}円/月</span></button>
+                                                                <button type="button" @click="line.devicePay = '48'" class="p-2.5 border text-center" :class="line.devicePay === '48' ? 'border-2 border-brand bg-brandLight font-bold text-brandDark' : 'border-line bg-white text-muted'">48回払い<br><span class="num text-ink font-bold mt-0.5 block">+{{ formatPrice(deviceInfo(line.device).pay48) }}円/月</span></button>
                                                             </div>
                                                         </div>
                                                     </transition>
@@ -658,8 +658,8 @@
                                                 <div v-if="line.source!=='existing'">
                                                     <div class="text-xs font-bold mb-2.5">契約種別</div>
                                                     <div class="grid grid-cols-2 gap-2 text-xs">
-                                                        <button type="button" @click="line.contractType = 'new'" class="py-2.5 border text-center" :class="line.contractType === 'new' ? 'border-2 border-ink font-bold' : 'border-line text-muted hover:border-neutral-400'">新規契約</button>
-                                                        <button type="button" @click="line.contractType = 'mnp'" class="py-2.5 border text-center" :class="line.contractType === 'mnp' ? 'border-2 border-ink font-bold' : 'border-line text-muted hover:border-neutral-400'">MNP（他社から乗り換え）</button>
+                                                        <button type="button" @click="line.contractType = 'new'" class="py-2.5 border text-center transition-colors" :class="line.contractType === 'new' ? 'border-2 border-brand bg-brandLight font-bold text-brandDark' : 'border-line bg-white text-muted hover:border-brand/50'">新規契約</button>
+                                                        <button type="button" @click="line.contractType = 'mnp'" class="py-2.5 border text-center transition-colors" :class="line.contractType === 'mnp' ? 'border-2 border-brand bg-brandLight font-bold text-brandDark' : 'border-line bg-white text-muted hover:border-brand/50'">MNP（他社から乗り換え）</button>
                                                     </div>
                                                 </div>
 
@@ -668,9 +668,9 @@
                                                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                                                         <button type="button" v-for="opt in uiOptions.mobilePlans" :key="opt.key" @click="line.plan = opt.key"
                                                                 class="p-3 border text-left transition-colors flex flex-col justify-between"
-                                                                :class="line.plan === opt.key ? 'border-2 border-ink bg-white' : 'border-line hover:border-neutral-400'">
-                                                            <span class="text-xs" :class="line.plan === opt.key ? 'font-bold' : ''">{{ opt.label }}</span>
-                                                            <span class="text-xs mt-1.5 num" :class="line.plan === opt.key ? 'font-bold text-ink' : 'text-muted'">{{ formatPrice(opt.price) }}円</span>
+                                                                :class="line.plan === opt.key ? 'border-2 border-brand bg-brandLight' : 'border-line bg-white hover:border-brand/50'">
+                                                            <span class="text-xs" :class="line.plan === opt.key ? 'font-bold text-brandDark' : 'text-ink'">{{ opt.label }}</span>
+                                                            <span class="text-xs mt-1.5 num" :class="line.plan === opt.key ? 'font-bold text-brandDark' : 'text-muted'">{{ formatPrice(opt.price) }}円</span>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -679,11 +679,11 @@
                                                     <div class="text-xs font-bold mb-2.5">通話定額・安心パック</div>
                                                     <div class="space-y-2.5">
                                                         <div class="grid grid-cols-3 gap-2 text-xs">
-                                                            <button type="button" @click="line.call = 'none'" class="py-2.5 px-2 border text-center" :class="line.call === 'none' ? 'border-2 border-ink font-bold' : 'border-line text-muted hover:border-neutral-400'">定額なし</button>
-                                                            <button type="button" @click="line.call = '10min'" class="py-2.5 px-2 border text-center num" :class="line.call === '10min' ? 'border-2 border-ink font-bold' : 'border-line text-muted hover:border-neutral-400'">10分 (+{{ formatPrice(uiOptions.mobileCallOptions['10min']) }}円)</button>
-                                                            <button type="button" @click="line.call = 'unlimited'" class="py-2.5 px-2 border text-center num" :class="line.call === 'unlimited' ? 'border-2 border-ink font-bold' : 'border-line text-muted hover:border-neutral-400'">かけ放題 (+{{ formatPrice(uiOptions.mobileCallOptions.unlimited) }}円)</button>
+                                                            <button type="button" @click="line.call = 'none'" class="py-2.5 px-2 border text-center transition-colors" :class="line.call === 'none' ? 'border-2 border-ink bg-surface font-bold text-ink' : 'border-line bg-white text-muted hover:border-neutral-400'">定額なし</button>
+                                                            <button type="button" @click="line.call = '10min'" class="py-2.5 px-2 border text-center num transition-colors" :class="line.call === '10min' ? 'border-2 border-brand bg-brandLight font-bold text-brandDark' : 'border-line bg-white text-muted hover:border-brand/50'">10分 (+{{ formatPrice(uiOptions.mobileCallOptions['10min']) }}円)</button>
+                                                            <button type="button" @click="line.call = 'unlimited'" class="py-2.5 px-2 border text-center num transition-colors" :class="line.call === 'unlimited' ? 'border-2 border-brand bg-brandLight font-bold text-brandDark' : 'border-line bg-white text-muted hover:border-brand/50'">かけ放題 (+{{ formatPrice(uiOptions.mobileCallOptions.unlimited) }}円)</button>
                                                         </div>
-                                                        <select v-model="line.support" class="border border-neutral-300 px-3 py-2.5 w-full bg-white text-xs outline-none focus:border-ink">
+                                                        <select v-model="line.support" class="border border-neutral-300 px-3 py-2.5 w-full bg-white text-xs outline-none focus:border-brand">
                                                             <option value="none">安心パック・端末保証 なし</option>
                                                             <option value="packA">安心パックA (+{{ formatPrice(uiOptions.mobileSupportOptions.packA) }}円)</option>
                                                             <option value="packB">安心パックB for a/i (+{{ formatPrice(uiOptions.mobileSupportOptions.packB) }}円)</option>
@@ -698,18 +698,18 @@
                                                 <div>
                                                     <div class="text-xs font-bold mb-2.5">端末購入</div>
                                                     <div class="grid grid-cols-2 gap-2 text-xs mb-3">
-                                                        <button type="button" @click="line.deviceBuy = 'no'" class="py-2.5 border text-center" :class="line.deviceBuy === 'no' ? 'border-2 border-ink font-bold' : 'border-line text-muted hover:border-neutral-400'">持込（購入しない）</button>
-                                                        <button type="button" @click="line.deviceBuy = 'yes'" class="py-2.5 border text-center" :class="line.deviceBuy === 'yes' ? 'border-2 border-ink font-bold' : 'border-line text-muted hover:border-neutral-400'">端末を購入する</button>
+                                                        <button type="button" @click="line.deviceBuy = 'no'" class="py-2.5 border text-center transition-colors" :class="line.deviceBuy === 'no' ? 'border-2 border-ink bg-surface font-bold text-ink' : 'border-line bg-white text-muted hover:border-neutral-400'">持込（購入しない）</button>
+                                                        <button type="button" @click="line.deviceBuy = 'yes'" class="py-2.5 border text-center transition-colors" :class="line.deviceBuy === 'yes' ? 'border-2 border-brand bg-brandLight font-bold text-brandDark' : 'border-line bg-white text-muted hover:border-brand/50'">端末を購入する</button>
                                                     </div>
                                                     <transition name="fade">
                                                         <div v-if="line.deviceBuy === 'yes'" class="bg-surface p-3.5 border border-line space-y-3">
-                                                            <select v-model="line.device" class="border border-neutral-300 px-3 py-2.5 w-full bg-white text-xs font-bold outline-none focus:border-ink">
+                                                            <select v-model="line.device" class="border border-neutral-300 px-3 py-2.5 w-full bg-white text-xs font-bold outline-none focus:border-brand">
                                                                 <option v-for="dev in uiOptions.devices" :key="dev.key" :value="dev.key">{{ dev.name }} (一括: {{ formatPrice(dev.price) }}円)</option>
                                                             </select>
                                                             <div class="grid grid-cols-3 gap-2 text-xs" v-if="deviceInfo(line.device)">
-                                                                <button type="button" @click="line.devicePay = '1'" class="p-2.5 border text-center bg-white" :class="line.devicePay === '1' ? 'border-2 border-ink font-bold' : 'border-line text-muted'">一括払い<br><span class="num text-ink font-bold mt-0.5 block">{{ formatPrice(deviceInfo(line.device).price) }}円</span></button>
-                                                                <button type="button" @click="line.devicePay = '24'" class="p-2.5 border text-center bg-white" :class="line.devicePay === '24' ? 'border-2 border-ink font-bold' : 'border-line text-muted'">24回払い<br><span class="num text-ink font-bold mt-0.5 block">+{{ formatPrice(deviceInfo(line.device).pay24) }}円/月</span></button>
-                                                                <button type="button" @click="line.devicePay = '48'" class="p-2.5 border text-center bg-white" :class="line.devicePay === '48' ? 'border-2 border-ink font-bold' : 'border-line text-muted'">48回払い<br><span class="num text-ink font-bold mt-0.5 block">+{{ formatPrice(deviceInfo(line.device).pay48) }}円/月</span></button>
+                                                                <button type="button" @click="line.devicePay = '1'" class="p-2.5 border text-center" :class="line.devicePay === '1' ? 'border-2 border-brand bg-brandLight font-bold text-brandDark' : 'border-line bg-white text-muted'">一括払い<br><span class="num text-ink font-bold mt-0.5 block">{{ formatPrice(deviceInfo(line.device).price) }}円</span></button>
+                                                                <button type="button" @click="line.devicePay = '24'" class="p-2.5 border text-center" :class="line.devicePay === '24' ? 'border-2 border-brand bg-brandLight font-bold text-brandDark' : 'border-line bg-white text-muted'">24回払い<br><span class="num text-ink font-bold mt-0.5 block">+{{ formatPrice(deviceInfo(line.device).pay24) }}円/月</span></button>
+                                                                <button type="button" @click="line.devicePay = '48'" class="p-2.5 border text-center" :class="line.devicePay === '48' ? 'border-2 border-brand bg-brandLight font-bold text-brandDark' : 'border-line bg-white text-muted'">48回払い<br><span class="num text-ink font-bold mt-0.5 block">+{{ formatPrice(deviceInfo(line.device).pay48) }}円/月</span></button>
                                                             </div>
                                                         </div>
                                                     </transition>
@@ -731,13 +731,13 @@
                             </section>
 
                             <!-- STEP 6: 初期費用・違約金 -->
-                            <section class="pb-10 border-b border-line">
-                                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+                            <section class="bg-white border border-line p-5 sm:p-7">
+                                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-5 border-b border-line">
                                     <div>
-                                        <div class="text-[11px] tracking-[0.16em] text-muted uppercase mb-1">06 / Initial Cost</div>
+                                        <div class="text-[11px] tracking-[0.16em] text-brand font-bold uppercase mb-1">06 / Initial Cost</div>
                                         <h2 class="text-lg font-bold tracking-tight">初期費用・最低利用期間</h2>
                                     </div>
-                                    <div class="text-sm font-bold text-ink">{{ calc.initCost.freeMonths }}ヶ月継続で実質 0円</div>
+                                    <div class="text-sm font-bold text-brandDark">{{ calc.initCost.freeMonths }}ヶ月継続で実質 0円</div>
                                 </div>
 
                                 <div class="space-y-4 text-xs">
@@ -749,7 +749,7 @@
                                             </div>
                                             <div class="flex items-baseline gap-2">
                                                 <span class="text-muted">{{ calc.initCost.freeMonths }}ヶ月継続利用で</span>
-                                                <span class="text-xl font-bold num text-ink">実質 0円</span>
+                                                <span class="text-xl font-bold num text-brandDark">実質 0円</span>
                                             </div>
                                         </div>
 
@@ -766,7 +766,7 @@
 
                                         <div v-if="calc.mobile.deviceOneTimeTotal > 0" class="pt-3 border-t border-line flex justify-between items-baseline text-ink font-bold text-sm">
                                             <span>スマホ端末 一括購入代金合計（初回のみ）</span>
-                                            <span class="num text-base">{{ formatPrice(calc.mobile.deviceOneTimeTotal) }}円</span>
+                                            <span class="num text-base text-brandDark">{{ formatPrice(calc.mobile.deviceOneTimeTotal) }}円</span>
                                         </div>
                                     </div>
 
@@ -784,10 +784,10 @@
 
                             <!-- おすすめプラン提案 -->
                             <transition name="fade">
-                                <section v-if="recommendations.length > 0" class="pb-6">
-                                    <div class="flex justify-between items-end mb-5">
+                                <section v-if="recommendations.length > 0" class="bg-white border border-line p-5 sm:p-7">
+                                    <div class="flex justify-between items-end pb-4 mb-5 border-b border-line">
                                         <div>
-                                            <div class="text-[11px] tracking-[0.16em] text-muted uppercase mb-1">Recommended</div>
+                                            <div class="text-[11px] tracking-[0.16em] text-brand font-bold uppercase mb-1">Recommended</div>
                                             <h2 class="text-lg font-bold tracking-tight">おすすめプラン提案</h2>
                                         </div>
                                         <span class="text-xs text-muted">最大5件</span>
@@ -819,8 +819,8 @@
                                             </div>
 
                                             <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 pt-3 border-t border-line">
-                                                <span class="text-xs font-bold" :class="rec.diff < 0 ? 'text-accent' : 'text-ink'">{{ getDiffText(rec.diff) }}</span>
-                                                <button type="button" @click="applyRecommendation(rec)" class="border border-ink bg-white hover:bg-ink hover:text-white text-ink text-xs font-bold py-2.5 px-5 transition-colors whitespace-nowrap">
+                                                <span class="text-xs font-bold" :class="rec.diff < 0 ? 'text-accent' : 'text-brandDark'">{{ getDiffText(rec.diff) }}</span>
+                                                <button type="button" @click="applyRecommendation(rec)" class="border border-brand bg-white hover:bg-brand hover:text-white text-brandDark text-xs font-bold py-2.5 px-5 transition-colors whitespace-nowrap">
                                                     このプランを適用
                                                 </button>
                                             </div>
@@ -829,7 +829,7 @@
                                 </section>
                             </transition>
 
-                            <p class="text-xs text-muted leading-relaxed">※本シミュレーターの月額表示は定常的なご利用料金です。各種特典・割引の適用条件は確認書をご確認ください。</p>
+                            <p class="text-xs text-muted px-1 leading-relaxed">※本シミュレーターの月額表示は定常的なご利用料金です。各種特典・割引の適用条件は確認書をご確認ください。</p>
 
                             </template>
                         </div>
@@ -837,10 +837,10 @@
 
                     <!-- ==================== 右カラム：PC全画面時のみ常時表示カート (lg以上) ==================== -->
                     <aside class="hidden lg:block lg:col-span-4 sticky top-6">
-                        <div class="border border-line bg-white p-6">
+                        <div class="border border-line border-t-4 border-t-brand bg-white p-6">
                             <div class="flex items-center justify-between pb-4 border-b border-line">
                                 <h2 class="text-sm font-bold tracking-wide">お見積りサマリー</h2>
-                                <span v-if="contractPattern" class="text-[11px] text-muted">{{ contractPatternLabel }}</span>
+                                <span v-if="contractPattern" class="text-[11px] font-bold text-brandDark bg-brandLight px-2 py-0.5">{{ contractPatternLabel }}</span>
                             </div>
 
                             <div v-if="!contractPattern" class="py-10 text-center text-xs text-muted">
@@ -859,14 +859,14 @@
                                         <span class="text-3xl font-bold tracking-tight num text-ink">{{ formatPrice(calc.finalTotal) }}</span>
                                         <span class="text-xs text-muted">円 / 月</span>
                                     </div>
-                                    <div v-if="calc.grandTotalDiscounts < 0" class="mt-2 text-xs flex justify-between items-center text-accent font-bold">
+                                    <div v-if="calc.grandTotalDiscounts < 0" class="mt-2 py-1.5 px-2.5 bg-accentLight text-xs flex justify-between items-center text-accent font-bold">
                                         <span>適用割引 合計</span>
                                         <span class="num">{{ formatPrice(calc.grandTotalDiscounts) }}円/月</span>
                                     </div>
                                 </div>
 
                                 <!-- サービス別内訳（スクロール可） -->
-                                <div class="border-t border-line pt-4 space-y-3 text-xs max-h-[42vh] overflow-y-auto pr-1">
+                                <div class="border-t border-line pt-4 space-y-2.5 text-xs max-h-[44vh] overflow-y-auto pr-1">
                                     <div v-if="tv !== 'none'" class="flex justify-between items-baseline">
                                         <span class="text-muted">光テレビ（{{ tvLabel(tv) }}）</span>
                                         <span class="font-bold num">{{ formatPrice(calc.tv.total) }}円</span>
@@ -888,21 +888,12 @@
                                         <span class="font-bold num">{{ formatPrice(calc.mobile.total) }}円</span>
                                     </div>
 
-                                    <!-- 横断割引 -->
-                                    <div v-if="calc.otherDiscountsTotal < 0" class="pt-2 border-t border-line space-y-1">
-                                        <div v-for="(d, i) in calc.crossServiceDiscounts" :key="i" class="flex justify-between items-baseline text-accent font-bold">
-                                            <span>{{ d.name }}</span>
-                                            <span class="num">{{ formatPrice(d.amount) }}円</span>
-                                        </div>
-                                    </div>
-
-                                    <!-- 適用中の割引タグ -->
-                                    <div v-if="calc.allDiscounts.length > 0" class="pt-3 border-t border-line">
-                                        <div class="text-[11px] text-muted mb-1.5">適用中の割引</div>
-                                        <div class="flex flex-wrap gap-1.5">
-                                            <span v-for="(d, i) in calc.allDiscounts" :key="i" class="text-[11px] px-2 py-0.5 bg-surface border border-line text-ink">
-                                                {{ d.name }}
-                                            </span>
+                                    <!-- 適用中の割引（割引名＋金額リスト） -->
+                                    <div v-if="calc.allDiscounts.length > 0" class="pt-3 border-t border-line space-y-1.5">
+                                        <div class="text-[11px] text-muted mb-1">適用中の割引</div>
+                                        <div v-for="(d, i) in calc.allDiscounts" :key="i" class="flex justify-between items-baseline">
+                                            <span class="text-ink">{{ d.name }}</span>
+                                            <span class="font-bold text-accent num">{{ formatPrice(d.amount) }}円</span>
                                         </div>
                                     </div>
 
@@ -914,14 +905,14 @@
                                         </div>
                                         <div v-if="calc.mobile.deviceOneTimeTotal > 0" class="flex justify-between items-baseline">
                                             <span class="text-muted">端末一括代金（初回）</span>
-                                            <span class="font-bold num">{{ formatPrice(calc.mobile.deviceOneTimeTotal) }}円</span>
+                                            <span class="font-bold num text-brandDark">{{ formatPrice(calc.mobile.deviceOneTimeTotal) }}円</span>
                                         </div>
                                     </div>
                                 </div>
 
                                 <!-- アクションボタン -->
                                 <div class="pt-4 border-t border-line space-y-2.5">
-                                    <button type="button" @click="printPDF" class="w-full bg-ink hover:bg-neutral-800 text-white text-xs font-bold py-3.5 px-4 transition-colors">
+                                    <button type="button" @click="printPDF" class="w-full bg-brand hover:bg-brandDark text-white text-xs font-bold py-3.5 px-4 transition-colors">
                                         控えを保存（PDF / 印刷）
                                     </button>
                                     <button type="button" @click="showSummaryDetail = !showSummaryDetail" class="w-full border border-line hover:border-ink bg-white text-ink text-xs font-bold py-2.5 px-4 transition-colors">
@@ -935,7 +926,7 @@
                 </div>
             </main>
 
-            <!-- ==================== 内訳詳細ドロワー（共通） ==================== -->
+            <!-- ==================== 内訳詳細モーダル（共通） ==================== -->
             <transition name="slide-fade">
                 <div v-if="showSummaryDetail && contractPattern && calc" class="fixed inset-0 bg-black/40 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" @click.self="showSummaryDetail = false">
                     <div class="bg-white w-full max-w-2xl max-h-[82vh] flex flex-col border border-line">
@@ -1046,7 +1037,7 @@
                             </div>
 
                             <!-- 割引合計 -->
-                            <div v-if="calc.grandTotalDiscounts < 0" class="bg-surface p-3.5 flex justify-between items-baseline">
+                            <div v-if="calc.grandTotalDiscounts < 0" class="bg-accentLight p-3.5 flex justify-between items-baseline">
                                 <span class="font-bold text-ink">毎月の割引合計</span>
                                 <span class="font-bold text-accent text-base num">{{ formatPrice(calc.grandTotalDiscounts) }}円/月</span>
                             </div>
@@ -1057,7 +1048,7 @@
                                 <div class="text-[11px] text-muted">月額合計（税込）</div>
                                 <div class="text-xl font-bold num text-ink">{{ formatPrice(calc.finalTotal) }}円/月</div>
                             </div>
-                            <button type="button" @click="printPDF" class="bg-ink hover:bg-neutral-800 text-white text-xs font-bold py-3 px-5 transition-colors">
+                            <button type="button" @click="printPDF" class="bg-brand hover:bg-brandDark text-white text-xs font-bold py-3 px-5 transition-colors">
                                 PDF保存・印刷
                             </button>
                         </div>
@@ -1066,7 +1057,7 @@
             </transition>
 
             <!-- ==================== モーダル・スマホ用 下部固定バー (lg未満のみ表示) ==================== -->
-            <div v-if="contractPattern" class="lg:hidden fixed bottom-0 left-0 w-full bg-white border-t border-neutral-300 z-40">
+            <div v-if="contractPattern" class="lg:hidden fixed bottom-0 left-0 w-full bg-white border-t-2 border-brand z-40">
                 <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
                     <div>
                         <div class="text-[10px] text-muted">月額合計（税込）</div>
@@ -1079,7 +1070,7 @@
                         <button type="button" @click="showSummaryDetail = !showSummaryDetail" class="border border-line bg-white hover:border-ink text-ink text-xs font-bold py-2.5 px-3.5 transition-colors whitespace-nowrap">
                             明細
                         </button>
-                        <button type="button" @click="printPDF" class="bg-ink hover:bg-neutral-800 text-white text-xs font-bold py-2.5 px-4 transition-colors whitespace-nowrap">
+                        <button type="button" @click="printPDF" class="bg-brand hover:bg-brandDark text-white text-xs font-bold py-2.5 px-4 transition-colors whitespace-nowrap">
                             PDF保存・印刷
                         </button>
                     </div>
@@ -1107,7 +1098,7 @@
                                 <div>414ch J SPORTS 2 HD</div>
                                 <div>417ch ゴルフネットワークHD</div>
                                 <div>418ch 日テレジータス</div>
-                                <div v-if="tv==='premium'" class="text-ink font-bold">416ch スポーツライブ＋ (★)</div>
+                                <div v-if="tv==='premium'" class="text-brandDark font-bold">416ch スポーツライブ＋ (★)</div>
                             </div>
                         </div>
 
@@ -1121,11 +1112,11 @@
                                 <div>432ch アクションチャンネル</div>
                                 <div>434ch 時代劇専門チャンネル</div>
                                 <template v-if="tv==='premium'">
-                                    <div class="text-ink font-bold">423ch V☆パラダイス HD (★)</div>
-                                    <div class="text-ink font-bold">424ch WOWOWプラス (★)</div>
-                                    <div class="text-ink font-bold">437ch ミステリーチャンネル (★)</div>
-                                    <div class="text-ink font-bold">446ch ホームドラマチャンネル HD (★)</div>
-                                    <div class="text-ink font-bold">497ch アジドラ (★)</div>
+                                    <div class="text-brandDark font-bold">423ch V☆パラダイス HD (★)</div>
+                                    <div class="text-brandDark font-bold">424ch WOWOWプラス (★)</div>
+                                    <div class="text-brandDark font-bold">437ch ミステリーチャンネル (★)</div>
+                                    <div class="text-brandDark font-bold">446ch ホームドラマチャンネル HD (★)</div>
+                                    <div class="text-brandDark font-bold">497ch アジドラ (★)</div>
                                 </template>
                             </div>
                         </div>
@@ -1151,14 +1142,14 @@
                                 <div>461ch MUSIC ON! TV</div>
                                 <div>462ch スペースシャワーTV</div>
                                 <template v-if="tv==='premium'">
-                                    <div class="text-ink font-bold">445ch テレ朝チャンネル1 (★)</div>
-                                    <div class="text-ink font-bold">479ch メ〜テレNEXT (★)</div>
-                                    <div class="text-ink font-bold">481ch フジテレビTWO (★)</div>
-                                    <div class="text-ink font-bold">482ch フジテレビONE (★)</div>
-                                    <div class="text-ink font-bold">484ch 日テレプラス (★)</div>
-                                    <div class="text-ink font-bold">460ch ミュージック・エア (★)</div>
-                                    <div class="text-ink font-bold">464ch 歌謡ポップス (★)</div>
-                                    <div class="text-ink font-bold">476ch 釣りビジョン HD (★)</div>
+                                    <div class="text-brandDark font-bold">445ch テレ朝チャンネル1 (★)</div>
+                                    <div class="text-brandDark font-bold">479ch メ〜テレNEXT (★)</div>
+                                    <div class="text-brandDark font-bold">481ch フジテレビTWO (★)</div>
+                                    <div class="text-brandDark font-bold">482ch フジテレビONE (★)</div>
+                                    <div class="text-brandDark font-bold">484ch 日テレプラス (★)</div>
+                                    <div class="text-brandDark font-bold">460ch ミュージック・エア (★)</div>
+                                    <div class="text-brandDark font-bold">464ch 歌謡ポップス (★)</div>
+                                    <div class="text-brandDark font-bold">476ch 釣りビジョン HD (★)</div>
                                 </template>
                             </div>
                         </div>

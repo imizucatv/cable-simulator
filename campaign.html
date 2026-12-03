@@ -935,27 +935,102 @@
         </div>
 
         <!-- 📺 専門チャンネル一覧モーダル -->
-        <div v-if="showChannelModal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 screen-only">
+        <div v-if="showChannelModal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3 sm:p-4 screen-only" @click.self="showChannelModal = false">
             <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
                 <div class="bg-character text-white p-4 flex justify-between items-center">
-                    <h3 class="font-bold text-lg flex items-center">
+                    <h3 class="font-bold text-base sm:text-lg flex items-center">
                         📺 {{ tvLabel(tv) }} 専門チャンネルラインナップ
                     </h3>
-                    <button type="button" @click="showChannelModal = false" class="text-sky-200 hover:text-white text-2xl font-bold px-2">✕</button>
+                    <button type="button" @click="showChannelModal = false" class="text-sky-200 hover:text-white text-xl font-bold px-2">✕</button>
                 </div>
-                <div class="p-5 overflow-y-auto space-y-4 text-sm">
-                    <div class="bg-characterLight border border-character/30 p-3.5 rounded-xl">
-                        <div class="font-bold text-characterDark text-base mb-2 border-b border-character/20 pb-1">⚽ スポーツ</div>
-                        <div class="grid grid-cols-2 gap-2 text-slate-700">
-                            <div>410ch J SPORTS 3 HD</div>
-                            <div>411ch スカイA</div>
-                            <div>412ch GAORA SPORTS</div>
-                            <div>413ch J SPORTS 1 HD</div>
+                <div class="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs">
+
+                    <div v-if="tv === 'standard' || tv === 'premium'" class="space-y-4">
+                        <div class="bg-blue-50 border border-blue-200 p-3 rounded-lg">
+                            <div class="font-bold text-blue-900 text-sm mb-1.5 border-b border-blue-200 pb-1">⚽ スポーツ</div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-slate-700">
+                                <div>410ch J SPORTS 3 HD</div>
+                                <div>411ch スカイA</div>
+                                <div>412ch GAORA SPORTS</div>
+                                <div>413ch J SPORTS 1 HD</div>
+                                <div>414ch J SPORTS 2 HD</div>
+                                <div>417ch ゴルフネットワークHD</div>
+                                <div>418ch 日テレジータス</div>
+                                <div v-if="tv==='premium'" class="text-red-600 font-bold">416ch スポーツライブ＋ (★)</div>
+                            </div>
                         </div>
+
+                        <div class="bg-amber-50 border border-amber-200 p-3 rounded-lg">
+                            <div class="font-bold text-amber-900 text-sm mb-1.5 border-b border-amber-200 pb-1">🎬 映画・ドラマ</div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-slate-700">
+                                <div>420ch ムービープラス HD</div>
+                                <div>421ch 日本映画専門チャンネル</div>
+                                <div>422ch 映画・チャンネルNECO</div>
+                                <div>430ch ファミリー劇場</div>
+                                <div>432ch アクションチャンネル</div>
+                                <div>434ch 時代劇専門チャンネル</div>
+                                <template v-if="tv==='premium'">
+                                    <div class="text-red-600 font-bold">423ch V☆パラダイス HD (★)</div>
+                                    <div class="text-red-600 font-bold">424ch WOWOWプラス (★)</div>
+                                    <div class="text-red-600 font-bold">437ch ミステリーチャンネル (★)</div>
+                                    <div class="text-red-600 font-bold">446ch ホームドラマチャンネル HD (★)</div>
+                                    <div class="text-red-600 font-bold">497ch アジドラ (★)</div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class="bg-rose-50 border border-rose-200 p-3 rounded-lg">
+                            <div class="font-bold text-rose-900 text-sm mb-1.5 border-b border-rose-200 pb-1">🧸 アニメ・キッズ</div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-slate-700">
+                                <div>440ch カートゥーン ネットワーク</div>
+                                <div>441ch アニマックス HD</div>
+                                <div>442ch キッズステーション</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-lg">
+                            <div class="font-bold text-emerald-900 text-sm mb-1.5 border-b border-emerald-200 pb-1">📺 エンターテイメント・教養・音楽</div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-slate-700">
+                                <div>438ch TBSチャンネル1</div>
+                                <div>447ch TBSチャンネル2</div>
+                                <div>458ch テレ朝チャンネル2</div>
+                                <div>480ch MONDO TV HD</div>
+                                <div>470ch 囲碁・将棋チャンネル</div>
+                                <div>477ch 旅チャンネル HD</div>
+                                <div>461ch MUSIC ON! TV</div>
+                                <div>462ch スペースシャワーTV</div>
+                                <template v-if="tv==='premium'">
+                                    <div class="text-red-600 font-bold">445ch テレ朝チャンネル1 (★)</div>
+                                    <div class="text-red-600 font-bold">479ch メ〜テレNEXT (★)</div>
+                                    <div class="text-red-600 font-bold">481ch フジテレビTWO (★)</div>
+                                    <div class="text-red-600 font-bold">482ch フジテレビONE (★)</div>
+                                    <div class="text-red-600 font-bold">484ch 日テレプラス (★)</div>
+                                    <div class="text-red-600 font-bold">460ch ミュージック・エア (★)</div>
+                                    <div class="text-red-600 font-bold">464ch 歌謡ポップス (★)</div>
+                                    <div class="text-red-600 font-bold">476ch 釣りビジョン HD (★)</div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 p-3 rounded-lg">
+                            <div class="font-bold text-slate-800 text-sm mb-1.5 border-b border-slate-200 pb-1">📰 ニュース・ショッピング・他</div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-slate-700">
+                                <div>451ch 日経CNBC</div>
+                                <div>452ch 日テレNEWS24</div>
+                                <div>454ch TBS NEWS</div>
+                                <div>471ch ショップチャンネル</div>
+                                <div>472ch QVC</div>
+                                <div>473ch ジュエリー☆GSTV</div>
+                                <div>401ch/402ch satonoka 4K/TV</div>
+                            </div>
+                        </div>
+
+                        <p v-if="tv==='premium'" class="text-[10px] text-red-600 font-bold">※ (★) 印は光プレミアムでのみご視聴いただける専用追加チャンネルです。</p>
                     </div>
+
                 </div>
-                <div class="bg-slate-100 p-4 text-right">
-                    <button type="button" @click="showChannelModal = false" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-5 py-2 rounded-xl text-sm">閉じる</button>
+                <div class="bg-slate-100 p-3 text-right">
+                    <button type="button" @click="showChannelModal = false" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-4 py-1.5 rounded-lg text-xs">閉じる</button>
                 </div>
             </div>
         </div>

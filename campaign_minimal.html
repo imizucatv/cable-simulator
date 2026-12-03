@@ -337,7 +337,6 @@
                                                 <span>③ 他社違約金還元キャッシュバック</span>
                                                 <span class="text-rose-600 text-base sm:text-lg font-black bg-rose-50 px-3 py-1 rounded border border-rose-200 shrink-0">{{ isMansion ? '最大 50,000円' : '最大 100,000円' }}</span>
                                             </li>
-                                            <!-- NET新規(10G/1G)＋スマホ新規で実際に端末一括割引が20,000円引き適用時のみ表示 -->
                                             <li v-if="!isMansion && !isAdd && calc.hasNetCampaign" class="flex items-center justify-between gap-2 border-t border-rose-200 pt-2 text-rose-700">
                                                 <span>🔥 【目玉】NET新規＋スマホ新規 同時購入特典</span>
                                                 <span class="text-rose-600 text-sm sm:text-base font-black bg-rose-100 px-3 py-1 rounded border border-rose-300 shrink-0">一括購入で端末最大20,000円引き適用中！</span>
@@ -587,7 +586,7 @@
                                             <div class="text-base font-bold text-rose-950 mb-3 flex items-center justify-between flex-wrap gap-2">
                                                 <span>④ 端末購入<template v-if="lineCalc(index).appliedDiscountTotal > 0"> (秋のキャンペーン価格)</template></span>
                                                 <span v-if="line.deviceBuy === 'yes' && lineCalc(index).appliedDiscountTotal > 0" class="bg-rose-600 text-white text-xs px-3 py-1 rounded-full font-bold num">
-                                                    {{ line.devicePay === '1' ? '初期費用から ' : '月額から ' }}{{ formatPrice(lineCalc(index).appliedDiscountTotal) }}円引！
+                                                    {{ line.devicePay === '1' ? '初期費用から ' : '割賦総額から ' }}{{ formatPrice(lineCalc(index).appliedDiscountTotal) }}円引！
                                                 </span>
                                             </div>
                                             <div class="flex gap-3 mb-4 text-sm">
@@ -831,9 +830,15 @@
                                     </div>
                                 </div>
 
+                                <!-- 複数サービス適用によるセット割（横断割引） -->
+                                <div v-if="calc.otherDiscountsTotal < 0" class="flex justify-between items-baseline text-rose-700 font-bold">
+                                    <span>セット割引（横断割引）</span>
+                                    <span class="font-extrabold num">{{ formatPrice(calc.otherDiscountsTotal) }}円</span>
+                                </div>
+
                                 <!-- 適用中の割引（割引名＋金額リスト） -->
                                 <div v-if="calc.allDiscounts && calc.allDiscounts.length > 0" class="pt-3 border-t border-slate-200 space-y-1.5">
-                                    <div class="text-[11px] text-slate-500 font-bold">適用中の月額割引</div>
+                                    <div class="text-[11px] text-slate-500 font-bold">適用中の月額割引（内訳）</div>
                                     <div v-for="(d, i) in calc.allDiscounts" :key="i" class="flex justify-between items-baseline">
                                         <span class="text-slate-700 font-bold">{{ d.name }}</span>
                                         <span class="font-extrabold text-rose-700 num">{{ formatPrice(d.amount) }}円</span>
@@ -1109,7 +1114,7 @@
 
         </div>
 
-	     <!-- 📺 専門チャンネル一覧モーダル -->
+        <!-- 📺 専門チャンネル一覧モーダル -->
         <div v-if="showChannelModal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3 sm:p-4 screen-only" @click.self="showChannelModal = false">
             <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
                 <div class="bg-character text-white p-4 flex justify-between items-center">
@@ -1617,7 +1622,7 @@ function initApp() {
                 handler() { this.scheduleFetch(); }
             },
 
-            // 修正：2万円割引対象となる最初の1台目のみを一括購入（'1'）に固定する
+            // 2万円割引対象となる最初の1台目のみを一括購入（'1'）に固定する
             'calc.hasNetCampaign'(newVal) {
                 if (newVal) {
                     let hasApplied = false;
@@ -1761,10 +1766,10 @@ function initApp() {
                                 if (!lineInput) return;
 
                                 const isVoice = lineInput.plan && lineInput.plan.startsWith('voice');
+                                const dev = this.deviceInfo(lineInput.device);
 
-                                // 音声プランであれば10,000円引き（一括）/ 9,600円引き（割賦）
+                                // 音声プランの新規追加であれば10,000円引き（一括）/ 9,600円引き（割賦）
                                 if (lineInput.source !== 'existing' && isVoice) {
-                                    const dev = this.deviceInfo(lineInput.device);
                                     const singleDiscount = 10000;
                                     const totalDisc = 9600;
                                     const per24 = 400;
@@ -1776,6 +1781,7 @@ function initApp() {
                                         if (lineInput.devicePay === '1') {
                                             lineRes.appliedDiscountTotal = singleDiscount;
                                             lineRes.deviceOneTimePrice = Math.max(0, dev.price - singleDiscount);
+                                            lineRes.devicePriceRaw = lineRes.deviceOneTimePrice;
                                             totalOneTimeDeviceDiscount += singleDiscount;
                                             totalDeviceDiscount += singleDiscount;
                                         } else if (lineInput.devicePay === '24') {
@@ -1793,6 +1799,16 @@ function initApp() {
                                 } else {
                                     lineRes.appliedDiscountTotal = 0;
                                     lineRes.deviceDiscountDetail = { total: 0, per24: 0, per48: 0 };
+                                    if (lineInput.deviceBuy === 'yes') {
+                                        if (lineInput.devicePay === '1') {
+                                            lineRes.deviceOneTimePrice = dev.price;
+                                            lineRes.devicePriceRaw = dev.price;
+                                        } else if (lineInput.devicePay === '24') {
+                                            lineRes.devicePriceRaw = dev.pay24;
+                                        } else if (lineInput.devicePay === '48') {
+                                            lineRes.devicePriceRaw = dev.pay48;
+                                        }
+                                    }
                                 }
                             });
 
